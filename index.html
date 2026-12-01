@@ -3,9 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>開運まいり｜7つの鳥居で今日の運勢がどんどん上がる占い</title>
-<meta name="description" content="参道の鳥居をくぐるたびに、総合運・仕事運・金運・恋愛運・健康運・対人運の6つの運気がどんどん上がっていく占い。凶から超大吉までランクアップ、ときどき「大開運タイム」も。今日のドパ度と、占った人の中で上位何％かがわかります。1日1回・登録不要・無料。">
-<meta property="og:title" content="開運まいり｜鳥居をくぐるたびに運勢アップ">
+<title>今日の運勢｜無料占い 総合運・仕事運・金運・恋愛運・健康運・対人運がどんどん上がる【運勢アップ占い】</title>
+<meta name="description" content="今日の運勢を無料で占えます。総合運・仕事運・金運・恋愛運・健康運・対人運の6つの運勢が、ボタンを押すたびにどんどん上がっていく占い。凶から超大吉まで、今日の運勢と開運アクション・ラッキーアイテムがわかります。1日3回までやり直しOK・登録不要。">
+<meta name="keywords" content="今日の運勢,無料占い,運勢,今日の金運,今日の恋愛運,今日の仕事運,おみくじ,大吉">
+<meta property="og:title" content="今日の運勢アップ占い｜6つの運勢がどんどん上がる無料占い">
+<meta property="og:description" content="総合運・仕事運・金運・恋愛運・健康運・対人運が、押すたびにどんどん上がる。今日の運勢は大吉まで上がる？">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#101633">
 <link rel="canonical" href="https://uranai.hibitool.com/">
@@ -17,7 +19,8 @@
 <link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
-<meta name="apple-mobile-web-app-title" content="開運まいり">
+<meta name="apple-mobile-web-app-title" content="今日の運勢">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"今日の運勢アップ占い","url":"https://uranai.hibitool.com/","applicationCategory":"EntertainmentApplication","operatingSystem":"Any","inLanguage":"ja","description":"総合運・仕事運・金運・恋愛運・健康運・対人運の6つの今日の運勢が、ボタンを押すたびに上がっていく無料の占い。","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"publisher":{"@type":"Organization","name":"hibitool","url":"https://hibitool.com/"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Yuji+Syuku&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
@@ -26,8 +29,8 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
 html,body{margin:0}
-body{background:radial-gradient(100% 70% at 50% 0%,#2a2f6b 0%,#171c45 45%,var(--bg) 80%) fixed;color:var(--ink);font-family:"Zen Maru Gothic",system-ui,sans-serif;font-weight:500;overflow-x:hidden;min-height:100vh}
-body.rush{background:radial-gradient(100% 70% at 50% 0%,#7a2a10 0%,#3a1440 45%,#160a22 80%) fixed}
+body{background:radial-gradient(100% 70% at 50% 0%,#2a2f6b 0%,#171c45 45%,var(--bg) 80%) fixed;color:var(--ink);font-family:"Zen Maru Gothic",system-ui,sans-serif;font-weight:500;overflow-x:hidden}
+body.gold{background:radial-gradient(100% 70% at 50% 0%,#6b4a10 0%,#2e2246 45%,#12102a 80%) fixed}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 #stars{position:fixed;inset:0;z-index:0;pointer-events:none}
 #fx{position:fixed;inset:0;z-index:50;pointer-events:none;width:100%;height:100%}
@@ -36,142 +39,143 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 #flash.gold{background:radial-gradient(circle,rgba(255,225,140,.95),rgba(233,180,60,0) 75%);animation:fl .8s ease-out}
 #flash.rainbow{background:conic-gradient(#ff6d7d,#ffc76d,#fff27a,#7dffae,#7ddcff,#a98bff,#ff7de0,#ff6d7d);animation:fl 1.2s ease-out}
 @keyframes fl{0%{opacity:0}12%{opacity:.8}100%{opacity:0}}
-.screen{position:relative;z-index:1;max-width:480px;margin:0 auto;padding:12px 14px 28px;display:none;flex-direction:column;align-items:center}
-.screen.on{display:flex}
-.top{display:flex;justify-content:space-between;align-items:center;width:100%;font-size:12px;color:var(--sub)}
-.top button{font-size:12px;color:var(--sub);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
-/* タイトル */
-.torii{width:110px;margin-top:16px}
-h1{font-family:"Yuji Syuku",serif;font-weight:400;font-size:clamp(46px,14vw,64px);line-height:1.1;margin:6px 0 0;color:var(--gold);text-shadow:0 2px 0 #6b4a10,0 0 24px rgba(233,196,106,.45)}
-.sub{font-size:13px;letter-spacing:.25em;color:var(--sub);margin-top:6px}
-.lead{font-size:15px;font-weight:700;text-align:center;margin:16px 0 0;line-height:1.8}
-.lead em{font-style:normal;color:var(--gold)}
-.steps{width:100%;margin-top:14px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.steps div{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:12px;padding:8px 6px;text-align:center;font-size:11px;color:var(--sub);line-height:1.45}
-.steps b{display:block;font-family:"Yuji Syuku",serif;font-weight:400;font-size:22px;color:var(--ink)}
-.ladder{display:flex;justify-content:center;gap:4px;margin-top:12px;font-family:"Yuji Syuku",serif;font-size:15px;flex-wrap:wrap}
-.ladder span{padding:2px 8px;border-radius:6px;background:rgba(255,255,255,.06);color:var(--tc)}
-.ladder i{font-style:normal;color:var(--sub);font-size:12px;align-self:center}
-.boost{margin-top:14px;font-size:13px;font-weight:900;padding:5px 14px;border-radius:999px;background:rgba(217,72,43,.2);border:1px solid var(--shu);animation:pul 1.4s ease-in-out infinite}
 @keyframes pul{50%{transform:scale(1.04)}}
-.btns{display:flex;flex-direction:column;gap:10px;width:100%;max-width:340px;margin-top:18px}
-.big{padding:15px;border-radius:14px;font-weight:900;font-size:18px;letter-spacing:.06em;color:#3a2200;background:linear-gradient(180deg,#fbe7a6,var(--gold) 50%,var(--gold2));box-shadow:0 5px 0 #7a5410,0 0 22px rgba(233,196,106,.35);transition:transform .08s}
+/* スマホ1画面に収める */
+.screen{position:relative;z-index:1;max-width:460px;margin:0 auto;padding:8px 12px 10px;display:none;flex-direction:column;align-items:center;min-height:100svh}
+.screen.on{display:flex}
+.top{display:flex;justify-content:space-between;align-items:center;width:100%;font-size:12px;color:var(--sub);min-height:26px}
+.top button{font-size:12px;color:var(--sub);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+/* タイトル */
+.torii{width:64px;margin-top:4px}
+h1{font-family:"Yuji Syuku",serif;font-weight:400;line-height:1.05;margin:2px 0 0;text-align:center;color:var(--gold);text-shadow:0 2px 0 #6b4a10,0 0 22px rgba(233,196,106,.45)}
+h1 .a{display:block;font-size:clamp(48px,15vw,64px)}
+h1 .b{display:block;font-size:clamp(22px,6.5vw,28px);color:var(--ink);margin-top:4px}
+.lead{font-size:14px;font-weight:700;text-align:center;margin:10px 0 0;line-height:1.7}
+.lead em{font-style:normal;color:var(--gold)}
+.six{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:100%;margin-top:10px}
+.six div{display:flex;align-items:center;gap:5px;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:10px;padding:6px 7px;font-size:12px;font-weight:900}
+.six svg{width:18px;height:18px;flex:none}
+.ladder{display:flex;justify-content:center;gap:3px;margin-top:10px;font-family:"Yuji Syuku",serif;font-size:14px;flex-wrap:wrap}
+.ladder span{padding:1px 6px;border-radius:6px;background:rgba(255,255,255,.06);color:var(--tc)}
+.ladder i{font-style:normal;color:var(--sub);font-size:11px;align-self:center}
+.boost{margin-top:10px;font-size:12px;font-weight:900;padding:4px 12px;border-radius:999px;background:rgba(217,72,43,.2);border:1px solid var(--shu)}
+.btns{display:flex;flex-direction:column;gap:8px;width:100%;max-width:340px;margin-top:14px}
+.big{padding:13px;border-radius:14px;font-weight:900;font-size:18px;letter-spacing:.06em;color:#3a2200;background:linear-gradient(180deg,#fbe7a6,var(--gold) 50%,var(--gold2));box-shadow:0 5px 0 #7a5410,0 0 22px rgba(233,196,106,.35);transition:transform .08s}
 .big:active{transform:translateY(4px);box-shadow:0 1px 0 #7a5410}
 .big.alt{color:var(--ink);background:linear-gradient(180deg,#e9654a,var(--shu));box-shadow:0 5px 0 #7d2412}
 .big small{display:block;font-size:11px;font-weight:700;letter-spacing:0;opacity:.85}
-.note{font-size:11px;color:var(--sub);margin-top:14px;text-align:center}
-/* 参る */
-.path{display:flex;align-items:flex-end;justify-content:center;gap:6px;margin-top:6px}
-.path svg{width:30px;height:22px;opacity:.28;transition:.3s}
-.path svg.done{opacity:1}
-.path svg.now{opacity:1;filter:drop-shadow(0 0 6px #ffd76a);transform:scale(1.25)}
-.gatelbl{font-size:13px;font-weight:900;margin-top:4px;text-align:center}
-.gatelbl small{color:var(--sub);font-weight:500;margin-left:4px}
-.rushbar{width:100%;margin-top:6px;text-align:center;font-family:"Yuji Syuku",serif;font-size:20px;padding:4px;border-radius:10px;background:linear-gradient(90deg,#ff6d7d,#ffc76d,#fff27a,#7dffae,#7ddcff,#a98bff,#ff6d7d);background-size:200% 100%;color:#2a0050;animation:slide 2s linear infinite}
-.rushbar small{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:13px;margin-left:8px}
-@keyframes slide{to{background-position:200% 0}}
-.board{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;margin-top:10px}
-.pn{position:relative;border-radius:14px;padding:8px 10px 9px;background:linear-gradient(180deg,#26204a,#1a1638);border:1.5px solid rgba(233,196,106,.3);overflow:hidden;transition:border-color .3s}
+.note{font-size:11px;color:var(--sub);margin-top:10px;text-align:center}
+.more{margin-top:auto;padding-top:10px;font-size:12px;color:var(--sub);text-decoration:none}
+/* 占う */
+.cnt{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:2px}
+.path{display:flex;gap:3px;flex-wrap:wrap;justify-content:center;max-width:240px}
+.path svg{width:22px;height:17px;opacity:.25;transition:.3s}
+.path svg.done{opacity:.55;filter:grayscale(.6)}
+.path svg.left{opacity:1}
+.path svg.bonus path,.path svg.bonus rect{fill:#e9c46a}
+.path svg.now{opacity:1;filter:drop-shadow(0 0 5px #ffd76a);transform:scale(1.2)}
+.remain{text-align:center;line-height:1.05}
+.remain small{display:block;font-size:11px;color:var(--sub)}
+.remain b{font-family:"Yuji Syuku",serif;font-weight:400;font-size:34px;color:var(--gold)}
+.remain b span{font-size:16px;margin-left:2px}
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:100%;margin-top:8px}
+.pn{position:relative;border-radius:12px;padding:6px 6px 7px;background:linear-gradient(180deg,#26204a,#1a1638);border:1.5px solid rgba(233,196,106,.28);overflow:hidden}
 .pn.pick{border-color:#fff;box-shadow:0 0 0 2px var(--gold);cursor:pointer;animation:pul .8s ease-in-out infinite}
-.pn .hd{display:flex;align-items:center;gap:5px;font-size:13px;font-weight:900}
-.pn .hd svg{width:18px;height:18px}
-.pn .tier{margin-left:auto;font-family:"Yuji Syuku",serif;font-size:22px;line-height:1;color:var(--tc);text-shadow:0 0 12px var(--tg)}
+.pn .hd{display:flex;align-items:center;gap:3px;font-size:11px;font-weight:900;white-space:nowrap}
+.pn .hd svg{width:14px;height:14px;flex:none}
+.pn .tier{display:block;text-align:center;font-family:"Yuji Syuku",serif;font-size:24px;line-height:1.15;color:var(--tc);text-shadow:0 0 12px var(--tg);margin-top:2px}
 .pn.t5 .tier{background:linear-gradient(90deg,#ff8a9a,#ffd27a,#fff58a,#8dffb8,#8ddcff,#b9a0ff);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
-.pn .mid{display:flex;align-items:center;gap:8px;margin-top:6px}
-.reel{flex:1;height:44px;border-radius:9px;background:#0c0f28;display:flex;align-items:center;justify-content:center;font-family:"Yuji Syuku",serif;font-size:28px;color:#555a7a;border:1.5px solid transparent;transition:border-color .2s,background .2s}
-.reel.spin{color:#8a8fb0;filter:blur(.6px)}
+.reel{height:32px;margin-top:3px;border-radius:8px;background:#0c0f28;display:flex;align-items:center;justify-content:center;font-family:"Yuji Syuku",serif;font-size:22px;color:#555a7a;border:1.5px solid transparent}
+.reel.spin{color:#8a8fb0;filter:blur(.5px)}
 .reel.g0{color:#9aa0bf}
 .reel.g1{color:#7cc4ff;border-color:#3d7cc0;background:#0f1d3a}
 .reel.g2{color:#6dffb0;border-color:#2f9c66;background:#0e2a26}
-.reel.g3{color:#ffd76a;border-color:#c9962c;background:#33260a;box-shadow:0 0 14px rgba(255,210,90,.5)}
-.reel.g4{color:#fff;border-color:#fff;background:linear-gradient(135deg,#ff6d7d,#ffc76d,#7dffae,#7ddcff,#a98bff);text-shadow:0 1px 3px rgba(0,0,0,.6);box-shadow:0 0 18px rgba(255,150,230,.7)}
-.pts{width:46px;text-align:right;font-weight:900;font-size:20px;line-height:1}
-.pts small{display:block;font-size:9px;color:var(--sub);font-weight:500}
-.gauge{height:6px;border-radius:3px;background:rgba(255,255,255,.1);margin-top:7px;overflow:hidden;position:relative}
-.gauge i{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:var(--tc);transition:width .5s ease-out;box-shadow:0 0 8px var(--tg)}
-.gauge b{position:absolute;top:0;bottom:0;width:1px;background:rgba(255,255,255,.25)}
-.up{position:absolute;left:0;right:0;top:34%;text-align:center;font-family:"Yuji Syuku",serif;font-size:26px;color:#fff;text-shadow:0 0 10px var(--tg),0 2px 0 rgba(0,0,0,.5);opacity:0;pointer-events:none}
+.reel.g3{color:#ffd76a;border-color:#c9962c;background:#33260a;box-shadow:0 0 12px rgba(255,210,90,.5)}
+.reel.g4{color:#fff;border-color:#fff;background:linear-gradient(135deg,#ff6d7d,#ffc76d,#7dffae,#7ddcff,#a98bff);text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.ft{display:flex;align-items:center;gap:5px;margin-top:5px}
+.ft b{font-size:13px;font-weight:900;width:24px;text-align:right}
+.gauge{flex:1;height:5px;border-radius:3px;background:rgba(255,255,255,.1);overflow:hidden;position:relative}
+.gauge i{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:var(--tc);transition:width .5s ease-out}
+.up{position:absolute;left:0;right:0;top:30%;text-align:center;font-family:"Yuji Syuku",serif;font-size:20px;color:#fff;text-shadow:0 0 10px var(--tg),0 2px 0 rgba(0,0,0,.6);opacity:0;pointer-events:none}
 .up.on{animation:upp 1.3s ease-out forwards}
-@keyframes upp{0%{opacity:0;transform:scale(.4)}18%{opacity:1;transform:scale(1.25)}30%{transform:scale(1)}75%{opacity:1}100%{opacity:0;transform:translateY(-14px)}}
+@keyframes upp{0%{opacity:0;transform:scale(.4)}18%{opacity:1;transform:scale(1.25)}30%{transform:scale(1)}75%{opacity:1}100%{opacity:0;transform:translateY(-12px)}}
 .pn.flash{animation:pf .6s ease-out}
 @keyframes pf{0%{background:#fff3c4}100%{background:linear-gradient(180deg,#26204a,#1a1638)}}
-.bar{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:12px}
-.bar .side{width:92px;text-align:center;font-size:11px;color:var(--sub);line-height:1.3}
-.bar .side b{display:block;font-family:"Yuji Syuku",serif;font-weight:400;font-size:30px;color:var(--ink);line-height:1.1}
-.bar .side b.rank{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:22px;color:var(--gold)}
-.go{width:104px;height:104px;border-radius:50%;font-weight:900;font-size:18px;color:#3a2200;line-height:1.2;background:radial-gradient(circle at 35% 30%,#fff5d0,var(--gold) 55%,#8a5a10);box-shadow:0 6px 0 #6b4a10,0 0 0 4px rgba(255,255,255,.65),0 0 26px rgba(233,196,106,.7);transition:transform .08s}
-.go b{display:block;font-family:"Yuji Syuku",serif;font-weight:400;font-size:30px}
+.hint{min-height:20px;margin-top:6px;font-size:13px;font-weight:700;text-align:center;color:var(--gold)}
+.bar{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:4px}
+.bar .side{width:88px;text-align:center;font-size:11px;color:var(--sub);line-height:1.25}
+.bar .side b{display:block;font-family:"Yuji Syuku",serif;font-weight:400;font-size:28px;color:var(--ink);line-height:1.1}
+.bar .side b.rank{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:20px;color:var(--gold)}
+.go{width:100px;height:100px;border-radius:50%;font-weight:900;font-size:13px;color:#3a2200;line-height:1.2;background:radial-gradient(circle at 35% 30%,#fff5d0,var(--gold) 55%,#8a5a10);box-shadow:0 6px 0 #6b4a10,0 0 0 4px rgba(255,255,255,.65),0 0 26px rgba(233,196,106,.7);transition:transform .08s}
+.go b{display:block;font-family:"Yuji Syuku",serif;font-weight:400;font-size:28px}
 .go:active{transform:translateY(4px);box-shadow:0 2px 0 #6b4a10,0 0 0 4px rgba(255,255,255,.65)}
 .go:disabled{filter:grayscale(.6) brightness(.7)}
-.go.rb{background:conic-gradient(from 0deg,#ff6d7d,#ffc76d,#fff27a,#7dffae,#7ddcff,#a98bff,#ff7de0,#ff6d7d);color:#2a0050;animation:pul .6s ease-in-out infinite}
-.sub2{display:flex;gap:8px;width:100%;margin-top:12px}
-.sub2 button{flex:1;padding:11px 6px;border-radius:12px;font-weight:900;font-size:14px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.06);white-space:nowrap}
+.go.gold{background:radial-gradient(circle at 35% 30%,#fffbe0,#ffd24d 50%,#a86a00);animation:pul .6s ease-in-out infinite;box-shadow:0 6px 0 #6b4a10,0 0 0 4px #fff,0 0 40px #ffd76a}
+.sub2{display:flex;gap:8px;width:100%;margin-top:10px}
+.sub2 button{flex:1;padding:10px 6px;border-radius:12px;font-weight:900;font-size:13px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.06);white-space:nowrap}
 .sub2 button:disabled{opacity:.3}
 .sub2 .om.on{border-color:var(--gold);color:var(--gold)}
-.hint{min-height:22px;margin-top:8px;font-size:13px;font-weight:700;text-align:center;color:var(--gold)}
-.cut{position:fixed;left:-10%;right:-10%;top:42%;height:90px;transform:translateY(-50%) skewY(-5deg) translateX(-120%);display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:"Yuji Syuku",serif;font-size:40px;line-height:1.1;z-index:45;pointer-events:none}
+.cut{position:fixed;left:-10%;right:-10%;top:40%;height:86px;transform:translateY(-50%) skewY(-5deg) translateX(-120%);display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:"Yuji Syuku",serif;font-size:36px;line-height:1.1;z-index:45;pointer-events:none}
 .cut small{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:15px}
 .cut.gold{background:linear-gradient(90deg,transparent,#5a3a00 10%,#e9c46a 35%,#fff2c0 50%,#e9c46a 65%,#5a3a00 90%,transparent);color:#4a1a00}
 .cut.rainbow{background:linear-gradient(90deg,transparent,#ff6d7d 10%,#ffc76d,#fff27a,#7dffae,#7ddcff,#a98bff 90%,transparent);color:#2a0050}
 .cut.shu{background:linear-gradient(90deg,transparent,#5a1206 10%,#d9482b 35%,#ff8a6a 50%,#d9482b 65%,#5a1206 90%,transparent);color:#fff}
-.cut.on{animation:cutin 1.6s cubic-bezier(.2,.9,.3,1) forwards}
+.cut.on{animation:cutin 1.5s cubic-bezier(.2,.9,.3,1) forwards}
 @keyframes cutin{0%{transform:translateY(-50%) skewY(-5deg) translateX(-120%)}20%{transform:translateY(-50%) skewY(-5deg) translateX(0)}80%{transform:translateY(-50%) skewY(-5deg) translateX(2%)}100%{transform:translateY(-50%) skewY(-5deg) translateX(130%)}}
 /* 結果 */
-.rlabel{margin-top:14px;font-size:14px;color:var(--sub);letter-spacing:.2em}
-.score{font-family:"Yuji Syuku",serif;font-size:92px;line-height:1;margin-top:4px;color:var(--gold);text-shadow:0 3px 0 #6b4a10,0 0 26px rgba(233,196,106,.5)}
-.score small{font-size:30px}
-.stamp{margin-top:6px;font-family:"Yuji Syuku",serif;font-size:24px;padding:4px 16px;border:3px solid var(--shu);color:var(--shu);border-radius:8px;background:rgba(251,245,230,.92);transform:rotate(-6deg) scale(2.2);opacity:0;transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .2s}
+.rhead{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:4px}
+.rlabel{font-size:12px;color:var(--sub);text-align:center}
+.score{font-family:"Yuji Syuku",serif;font-size:64px;line-height:1;color:var(--gold);text-shadow:0 3px 0 #6b4a10,0 0 22px rgba(233,196,106,.5)}
+.score small{font-size:22px}
+.stamp{font-family:"Yuji Syuku",serif;font-size:22px;padding:3px 12px;border:3px solid var(--shu);color:var(--shu);border-radius:8px;background:rgba(251,245,230,.92);transform:rotate(-6deg) scale(2.2);opacity:0;transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .2s}
 .stamp.on{transform:rotate(-6deg) scale(1);opacity:1}
-.rtitle{margin-top:12px;font-size:18px;font-weight:900;text-align:center}
-.pct{margin-top:6px;font-size:14px;color:var(--sub)}
-.pct b{color:var(--gold);font-size:20px}
-.list{width:100%;margin-top:16px;display:flex;flex-direction:column;gap:8px}
-.row{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.05);border:1px solid var(--line);border-left:5px solid var(--tc);border-radius:12px;padding:8px 12px}
-.row svg{width:24px;height:24px;flex:none}
-.row .nm{width:52px;font-weight:900;font-size:14px;flex:none;line-height:1.2}
-.row .nm small{display:block;font-size:10px;color:var(--sub);font-weight:500}
-.row .tr{font-family:"Yuji Syuku",serif;font-size:22px;color:var(--tc);width:64px;flex:none;text-align:center}
+.rtitle{margin-top:6px;font-size:15px;font-weight:900;text-align:center}
+.pct{font-size:12px;color:var(--sub);text-align:center}
+.pct b{color:var(--gold);font-size:15px}
+.list{width:100%;margin-top:8px;display:flex;flex-direction:column;gap:5px}
+.row{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.05);border:1px solid var(--line);border-left:4px solid var(--tc);border-radius:10px;padding:5px 9px}
+.row svg{width:18px;height:18px;flex:none}
+.row .nm{width:46px;font-weight:900;font-size:12px;flex:none}
+.row .tr{font-family:"Yuji Syuku",serif;font-size:19px;color:var(--tc);width:54px;flex:none;text-align:center}
 .row.t5 .tr{background:linear-gradient(90deg,#ff8a9a,#ffd27a,#8dffb8,#8ddcff,#b9a0ff);-webkit-background-clip:text;background-clip:text;color:transparent}
-.row .ms{font-size:12px;line-height:1.5;color:#e6e0f5}
-.lucky{width:100%;margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.lucky div{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
-.lucky small{display:block;font-size:11px;color:var(--sub)}
-.lucky b{font-size:15px}
-.lucky .sw{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px;border:1px solid rgba(255,255,255,.5)}
-.adv{width:100%;margin-top:10px;background:rgba(233,196,106,.1);border:1px solid rgba(233,196,106,.4);border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.7}
-.adv b{color:var(--gold)}
-.share{display:flex;gap:10px;width:100%;margin-top:14px}
-.share a,.share button{flex:1;text-align:center;padding:13px 8px;border-radius:12px;font-weight:900;font-size:15px;text-decoration:none;color:inherit}
-.share .x{background:#000;border:1px solid rgba(255,255,255,.35)}
-.share .cp{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.06)}
-.next{margin-top:18px;text-align:center;font-size:13px;color:var(--sub)}
-.next b{display:block;font-size:30px;font-weight:900;color:var(--ink);letter-spacing:.05em}
-.week{display:flex;gap:6px;margin-top:12px}
-.week div{width:40px;text-align:center;font-size:10px;color:var(--sub)}
-.week i{display:block;width:30px;height:30px;margin:0 auto 3px;border-radius:50%;border:1px dashed var(--line);font-style:normal;font-weight:900;font-size:12px;line-height:28px;color:var(--ink)}
-.week i.has{border:2px solid var(--tc)}
-.streak{margin-top:10px;font-size:14px;font-weight:700;text-align:center}
-.streak b{color:var(--gold);font-size:18px}
-.read{width:100%;margin-top:30px;font-size:13px;color:#e2dcef;line-height:1.8}
-.read h2{font-size:16px;color:var(--ink);margin:18px 0 6px}
-.read dt{font-weight:700;color:var(--ink);margin-top:10px}
+.row .ms{font-size:11px;line-height:1.4;color:#e6e0f5}
+.lucky{width:100%;margin-top:6px;display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.lucky div{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:10px;padding:4px 9px;font-size:12px}
+.lucky small{display:block;font-size:10px;color:var(--sub)}
+.lucky b{font-size:13px}
+.lucky .sw{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px;border:1px solid rgba(255,255,255,.5)}
+.rbtns{display:flex;gap:8px;width:100%;margin-top:8px}
+.rbtns button,.rbtns a{flex:1;text-align:center;padding:11px 6px;border-radius:12px;font-weight:900;font-size:14px;text-decoration:none;color:inherit;white-space:nowrap}
+.rbtns .again{color:var(--ink);background:linear-gradient(180deg,#e9654a,var(--shu));box-shadow:0 4px 0 #7d2412}
+.rbtns .again:disabled{opacity:.35;box-shadow:none}
+.rbtns .x{background:#000;border:1px solid rgba(255,255,255,.35)}
+.rbtns .cp{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.06)}
+.foot{display:flex;justify-content:space-between;width:100%;margin-top:8px;font-size:11px;color:var(--sub)}
+.foot b{color:var(--ink);font-size:13px}
+/* 読みもの（検索向けの本文） */
+.read{position:relative;z-index:1;max-width:460px;margin:0 auto;padding:22px 16px 10px;font-size:14px;color:#e2dcef;line-height:1.85}
+.read h2{font-size:18px;color:var(--gold);margin:24px 0 8px;font-weight:900}
+.read h2:first-child{margin-top:0}
+.read h3{font-size:15px;color:var(--ink);margin:14px 0 4px}
+.read table{border-collapse:collapse;font-size:13px;width:100%}
+.read td,.read th{border:1px solid var(--line);padding:4px 8px;text-align:left}
+.read th{color:var(--gold);font-weight:900;white-space:nowrap}
+.read dt{font-weight:900;color:var(--ink);margin-top:12px}
 .read dd{margin:2px 0 0}
-.read table{border-collapse:collapse;font-size:12px;margin-top:6px}
-.read td{border:1px solid var(--line);padding:3px 8px}
 footer{position:relative;z-index:1;text-align:center;font-size:12px;color:var(--sub);padding:10px 16px 34px}
 footer a{color:var(--sub)}
 .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:rgba(0,0,0,.85);padding:8px 16px;border-radius:999px;font-size:13px;z-index:60;opacity:0;transition:.3s;pointer-events:none}
 .toast.on{opacity:1}
-/* 運勢の色 */
 .t0{--tc:#a3a8c2;--tg:rgba(160,170,200,.3)}
-.t1{--tc:#b9a68a;--tg:rgba(200,180,140,.3)}
+.t1{--tc:#c9b48f;--tg:rgba(200,180,140,.3)}
 .t2{--tc:#7cc4ff;--tg:rgba(110,180,255,.45)}
 .t3{--tc:#6dffb0;--tg:rgba(100,255,170,.45)}
 .t4{--tc:#ffd76a;--tg:rgba(255,210,90,.75)}
 .t5{--tc:#ff9de0;--tg:rgba(255,160,230,.85)}
-@media (prefers-reduced-motion:reduce){.boost,.go.rb,.rushbar,.pn.pick{animation:none!important}}
+@media (max-height:640px){.torii{display:none}.lead{margin-top:6px}.btns{margin-top:10px}.board{margin-top:4px}.go{width:88px;height:88px}}
+@media (prefers-reduced-motion:reduce){.go.gold,.pn.pick{animation:none!important}}
 </style>
-<!--FAQ--><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "1日に何回参れますか？", "acceptedAnswer": {"@type": "Answer", "text": "1日1回です。日付が変わる0時に、新しい運勢で参れるようになります。途中でページを閉じても、続きから参れます。"}}, {"@type": "Question", "name": "「参った人の中で上位○%」は本当の順位ですか？", "acceptedAnswer": {"@type": "Answer", "text": "このアプリの確率で、たくさんの人が参ったときにあなたの運気が上から何%に入るかを計算した目安です。ほかの人の結果を集めているわけではありません。"}}, {"@type": "Question", "name": "連続で参ると何かありますか？", "acceptedAnswer": {"@type": "Answer", "text": "毎日続けると、3日目から「大開運タイム」に入りやすくなります（最大で通常の約2倍）。1日あけると連続日数は1からになります。"}}, {"@type": "Question", "name": "結果は当たりますか？", "acceptedAnswer": {"@type": "Answer", "text": "一日をちょっと楽しく始めるための遊びです。結果は気分を上げるヒントとして楽しみ、大事な決めごとには使わないでください。"}}, {"@type": "Question", "name": "データはどこに保存されますか？", "acceptedAnswer": {"@type": "Answer", "text": "その日の運気と連続日数は、この端末のブラウザの中にだけ保存します。サーバーには送りません。"}}]}</script><!--/FAQ-->
+<!--FAQ--><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "今日の運勢は1日に何回占えますか？", "acceptedAnswer": {"@type": "Answer", "text": "1日に3回までやり直せます（最初の1回と合わせて4回）。日付が変わる0時に、新しい運勢を占えるようになります。途中でページを閉じても、続きから占えます。"}}, {"@type": "Question", "name": "「あと○回」は増えることがありますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。押したときにときどき「鳥居が増えた！」と出て、押せる回数が1〜3回増えます。毎日続けて占うと、3日目から増えやすくなります。"}}, {"@type": "Question", "name": "「上位○%」は本当の順位ですか？", "acceptedAnswer": {"@type": "Answer", "text": "この占いの確率で、たくさんの人が占ったときにあなたの運気が上から何%に入るかを計算した目安です。ほかの人の結果を集めているわけではありません。"}}, {"@type": "Question", "name": "占いの結果は当たりますか？", "acceptedAnswer": {"@type": "Answer", "text": "一日をちょっと楽しく始めるための遊びです。結果は気分を上げるヒントとして楽しみ、大事な決めごとには使わないでください。"}}, {"@type": "Question", "name": "データはどこに保存されますか？", "acceptedAnswer": {"@type": "Answer", "text": "その日の運勢と連続日数は、この端末のブラウザの中にだけ保存します。サーバーには送りません。"}}]}</script><!--/FAQ-->
 </head>
 <body>
 <canvas id="stars"></canvas>
@@ -183,91 +187,106 @@ footer a{color:var(--sub)}
 <section class="screen" id="sTitle">
   <div class="top"><span id="today"></span><button class="snd" type="button">🔊 音あり</button></div>
   <svg class="torii" viewBox="0 0 120 70" aria-hidden="true"><path d="M4 10q56-10 112 0l-3 8q-53-8-106 0z" fill="#d9482b"/><rect x="14" y="22" width="92" height="7" rx="2" fill="#d9482b"/><rect x="26" y="16" width="8" height="54" fill="#d9482b"/><rect x="86" y="16" width="8" height="54" fill="#d9482b"/><rect x="56" y="18" width="8" height="12" fill="#b23820"/></svg>
-  <h1>開運まいり</h1>
-  <div class="sub">鳥居をくぐるたび、運勢が上がる</div>
-  <p class="lead">参道の<em>7つの鳥居</em>をくぐるたびに、<br>6つの運の運気がどんどん上がっていく。<br>今日はどこまで上がる？</p>
-  <div class="steps">
-    <div><b>七</b>鳥居を<br>7つくぐる</div>
-    <div><b>六</b>6つの運が<br>同時に上がる</div>
-    <div><b class="rb-t" style="color:#ff9de0">虹</b>大開運タイムで<br>連続アップ</div>
-  </div>
+  <h1><span class="a">今日の運勢</span><span class="b">アップ占い</span></h1>
+  <p class="lead">ボタンを押すたびに、6つの運勢が<br><em>どんどん上がる</em>。今日はどこまで上がる？</p>
+  <div class="six" id="six"></div>
   <div class="ladder"><span class="t0">凶</span><i>›</i><span class="t1">末吉</span><i>›</i><span class="t2">小吉</span><i>›</i><span class="t3">中吉</span><i>›</i><span class="t4">大吉</span><i>›</i><span class="t5">超大吉</span></div>
   <div class="boost" id="boost" hidden></div>
   <div class="btns">
-    <button class="big" id="start" type="button">参道を進む<small>鳥居をひとつずつくぐる</small></button>
-    <button class="big alt" id="quick" type="button">一気に参る ≫<small>最後まで進めて結果だけ見る</small></button>
+    <button class="big" id="start" type="button">占う<small>1回ずつ押して運勢を上げる</small></button>
+    <button class="big alt" id="quick" type="button">一気に占う ≫<small>最後まで進めて結果だけ見る</small></button>
   </div>
-  <p class="note">参れるのは1日1回。0時に新しい運勢になります。</p>
+  <p class="note">1日3回までやり直せます。0時に新しい運勢になります。</p>
+  <a class="more" href="#read">遊び方・6つの運勢の意味 ↓</a>
 </section>
 
-<!-- 参る -->
+<!-- 占う -->
 <section class="screen" id="sDraw">
   <div class="top"><span>今日の運勢</span><button class="snd" type="button">🔊 音あり</button></div>
-  <div class="path" id="path"></div>
-  <div class="gatelbl" id="gatelbl"></div>
-  <div class="rushbar" id="rushbar" hidden></div>
+  <div class="cnt">
+    <div class="path" id="path"></div>
+    <div class="remain">あと<b id="remain">7<span>回</span></b></div>
+  </div>
   <div class="board" id="board"></div>
   <div class="hint" id="hint"></div>
   <div class="bar">
     <div class="side">ドパ度<b id="nowScore">0</b></div>
-    <button class="go" id="go" type="button"><b>参る</b>タップ</button>
+    <button class="go" id="go" type="button"><b>押す</b>運勢アップ</button>
     <div class="side">大吉以上<b class="rank" id="nowRank">0 / 6</b></div>
   </div>
   <div class="sub2">
     <button class="om" id="omamori" type="button">お守り（+15）</button>
-    <button id="all" type="button">一気に参る ≫≫</button>
+    <button id="all" type="button">一気に占う ≫≫</button>
   </div>
 </section>
 
 <!-- 結果 -->
 <section class="screen" id="sResult">
   <div class="top"><span id="today2"></span><button class="snd" type="button">🔊 音あり</button></div>
-  <div class="rlabel">今日のドパ度</div>
-  <div class="score" id="score">0<small>%</small></div>
-  <div class="stamp" id="stamp"></div>
+  <div class="rhead">
+    <div><div class="rlabel">今日のドパ度</div><div class="score" id="score">0<small>%</small></div></div>
+    <div class="stamp" id="stamp"></div>
+  </div>
   <div class="rtitle" id="rtitle"></div>
   <div class="pct" id="pct"></div>
   <div class="list" id="list"></div>
   <div class="lucky" id="lucky"></div>
-  <div class="adv" id="adv"></div>
-  <div class="share">
-    <a class="x" id="xshare" target="_blank" rel="noopener">𝕏 でシェア</a>
-    <button class="cp" id="copy" type="button">結果をコピー</button>
+  <div class="rbtns">
+    <button class="again" id="again" type="button">やり直す</button>
+    <a class="x" id="xshare" target="_blank" rel="noopener">𝕏 シェア</a>
+    <button class="cp" id="copy" type="button">コピー</button>
   </div>
-  <div class="next">次の運勢まで<b id="countdown">--:--:--</b></div>
-  <div class="streak" id="streak"></div>
-  <div class="week" id="week"></div>
-
-  <section class="read">
-    <h2>開運まいりの遊び方</h2>
-    <p>総合運・仕事運・金運・恋愛運・健康運・対人運の6つの運に、それぞれ「運気」（0〜100）があります。「参る」を押して参道の鳥居をくぐるたびに、6つの運気が少しずつ上がっていきます。上がった量が大きいほど、枠が青・緑・金・虹に光ります。鳥居は7つ。みんな凶からスタートして、くぐり終えたときの運気で今日の運勢が決まります。</p>
-    <table>
-      <tr><td>0〜14</td><td>凶</td><td>50〜64</td><td>中吉</td></tr>
-      <tr><td>15〜34</td><td>末吉</td><td>65〜84</td><td>大吉</td></tr>
-      <tr><td>35〜49</td><td>小吉</td><td>85〜100</td><td>超大吉</td></tr>
-    </table>
-    <p>ときどき「大開運タイム」に入ると、運気が大きく上がる参拝が、鳥居を使わずに何回も続きます（続く確率は「継続率」に表示）。「お守り」は1日1回、好きな運を選んで運気を+15できます。「一気に参る」を押せば、最後まで一気に進めて結果だけを見られます。</p>
-    <h2>よくある質問</h2>
-    <dl class="faq">
-      <dt>1日に何回参れますか？</dt>
-      <dd>1日1回です。日付が変わる0時に、新しい運勢で参れるようになります。途中でページを閉じても、続きから参れます。</dd>
-      <dt>「参った人の中で上位○%」は本当の順位ですか？</dt>
-      <dd>このアプリの確率で、たくさんの人が参ったときにあなたの運気が上から何%に入るかを計算した目安です。ほかの人の結果を集めているわけではありません。</dd>
-      <dt>連続で参ると何かありますか？</dt>
-      <dd>毎日続けると、3日目から「大開運タイム」に入りやすくなります（最大で通常の約2倍）。1日あけると連続日数は1からになります。</dd>
-      <dt>結果は当たりますか？</dt>
-      <dd>一日をちょっと楽しく始めるための遊びです。結果は気分を上げるヒントとして楽しみ、大事な決めごとには使わないでください。</dd>
-      <dt>データはどこに保存されますか？</dt>
-      <dd>その日の運気と連続日数は、この端末のブラウザの中にだけ保存します。サーバーには送りません。</dd>
-    </dl>
-  </section>
+  <div class="foot"><span>次の運勢まで <b id="countdown">--:--:--</b></span><span id="streak"></span></div>
 </section>
+
+<!-- 読みもの：どの画面でも下に出す（検索向けの本文） -->
+<article class="read" id="read">
+  <h2>今日の運勢アップ占いの遊び方</h2>
+  <p>今日の運勢を、<strong>総合運・仕事運・金運・恋愛運・健康運・対人運</strong>の6つに分けて占う無料の占いです。どの運勢も「凶」からスタートし、「押す」ボタンを押すたびに6つの運気（0〜100）が少しずつ上がっていきます。押せるのは基本7回。ときどき<strong>回数が1〜3回増える</strong>ことがあり、<strong>金の鳥居</strong>が出た回は運気が大きく上がります。</p>
+  <p>回数を使い切ったときの運気で、今日の運勢（凶・末吉・小吉・中吉・大吉・超大吉）が決まります。結果が気に入らなければ、<strong>1日3回までやり直し</strong>できます。最後に出た結果が今日の運勢です。お守りを使うと、好きな運勢を1つ選んで運気を+15できます（1回の占いにつき1回）。</p>
+
+  <h2>6つの運勢の意味</h2>
+  <table>
+    <tr><th>総合運</th><td>今日一日の全体の流れ。迷ったときの判断や、新しいことを始める運</td></tr>
+    <tr><th>仕事運</th><td>仕事・勉強・家事の段取り、会議や連絡、集中力</td></tr>
+    <tr><th>金運</th><td>お金の出入り、買い物、ポイントや臨時収入</td></tr>
+    <tr><th>恋愛運</th><td>恋人や好きな人との関係、出会い、気持ちの伝わりやすさ</td></tr>
+    <tr><th>健康運</th><td>体調、睡眠、運動、食事</td></tr>
+    <tr><th>対人運</th><td>家族・友人・職場の人との関係、会話、頼みごと</td></tr>
+  </table>
+
+  <h2>運勢の順番（凶から超大吉まで）</h2>
+  <p>運気が上がるほど、運勢がランクアップします。</p>
+  <table>
+    <tr><th>運気</th><th>運勢</th><th>意味</th></tr>
+    <tr><td>0〜14</td><td>凶</td><td>無理をせず、守りを固める日</td></tr>
+    <tr><td>15〜34</td><td>末吉</td><td>後からじわじわ良くなる日</td></tr>
+    <tr><td>35〜49</td><td>小吉</td><td>小さな良いことが見つかる日</td></tr>
+    <tr><td>50〜64</td><td>中吉</td><td>いい流れに乗れる日</td></tr>
+    <tr><td>65〜84</td><td>大吉</td><td>追い風が吹く、攻めていい日</td></tr>
+    <tr><td>85〜100</td><td>超大吉</td><td>めったに出ない最強の日</td></tr>
+  </table>
+
+  <h2>よくある質問</h2>
+  <dl class="faq">
+    <dt>今日の運勢は1日に何回占えますか？</dt>
+    <dd>1日に3回までやり直せます（最初の1回と合わせて4回）。日付が変わる0時に、新しい運勢を占えるようになります。途中でページを閉じても、続きから占えます。</dd>
+    <dt>「あと○回」は増えることがありますか？</dt>
+    <dd>はい。押したときにときどき「鳥居が増えた！」と出て、押せる回数が1〜3回増えます。毎日続けて占うと、3日目から増えやすくなります。</dd>
+    <dt>「上位○%」は本当の順位ですか？</dt>
+    <dd>この占いの確率で、たくさんの人が占ったときにあなたの運気が上から何%に入るかを計算した目安です。ほかの人の結果を集めているわけではありません。</dd>
+    <dt>占いの結果は当たりますか？</dt>
+    <dd>一日をちょっと楽しく始めるための遊びです。結果は気分を上げるヒントとして楽しみ、大事な決めごとには使わないでください。</dd>
+    <dt>データはどこに保存されますか？</dt>
+    <dd>その日の運勢と連続日数は、この端末のブラウザの中にだけ保存します。サーバーには送りません。</dd>
+  </dl>
+</article>
 
 <footer><a href="https://hibitool.com/">日々のツール（hibitool.com）</a> ・ <a href="https://hibitool.com/privacy.html">プライバシーポリシー</a></footer>
 <div class="toast" id="toast"></div>
 
 <script>
-const KEY = "uranai2-data";
+const KEY = "uranai3-data";
 const $ = id => document.getElementById(id);
 const pad = n => String(n).padStart(2, "0");
 const ymd = d => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
@@ -287,35 +306,32 @@ const IC = {
 };
 const TORII = '<svg viewBox="0 0 40 30"><path d="M2 5q18-4 36 0l-1 4q-17-3-34 0z" fill="#d9482b"/><rect x="6" y="11" width="28" height="3" fill="#d9482b"/><rect x="9" y="8" width="3" height="22" fill="#d9482b"/><rect x="28" y="8" width="3" height="22" fill="#d9482b"/></svg>';
 const CATS = [
-  { k: "sou", n: "総合運", d: "一日全体" },
-  { k: "shigoto", n: "仕事運", d: "仕事・勉強" },
-  { k: "kin", n: "金運", d: "お金・買い物" },
-  { k: "ren", n: "恋愛運", d: "恋人・好きな人" },
-  { k: "ken", n: "健康運", d: "体調・睡眠" },
-  { k: "hito", n: "対人運", d: "家族・友人・職場" }
+  { k: "sou", n: "総合運" }, { k: "shigoto", n: "仕事運" }, { k: "kin", n: "金運" },
+  { k: "ren", n: "恋愛運" }, { k: "ken", n: "健康運" }, { k: "hito", n: "対人運" }
 ];
-// 運勢の6段階（運気がこの値以上で到達）
 const TIERS = [
   { n: "凶", min: 0, m: 0 }, { n: "末吉", min: 15, m: 1 }, { n: "小吉", min: 35, m: 1 },
   { n: "中吉", min: 50, m: 2 }, { n: "大吉", min: 65, m: 3 }, { n: "超大吉", min: 85, m: 4 }
 ];
 const tierOf = v => { let t = 0; TIERS.forEach((x, i) => { if (v >= x.min) t = i; }); return t; };
-const GATES = 7, KANJI = "一二三四五六七";
-// 1回の参拝で上がる運気（通常・大開運タイム）。色は 0灰 1青 2緑 3金 4虹
-function gain(rush) {
+const BASE = 7, TRIES = 3;          // 基本の回数・1日のやり直し回数
+const BONUS_P = 14, GOLD_P = 13;    // 回数が増える確率・金の鳥居の確率（%）
+// 1回で上がる運気（ふつう・金の鳥居）。色は 0灰 1青 2緑 3金 4虹
+function gain(gold) {
   const r = rnd();
-  if (!rush) {
+  if (!gold) {
     if (r < .38) return [ri(0, 2), 0];
     if (r < .70) return [ri(3, 5), 1];
     if (r < .90) return [ri(6, 9), 2];
     if (r < .98) return [ri(10, 14), 3];
     return [ri(16, 22), 4];
   }
-  if (r < .45) return [ri(2, 5), 1];
-  if (r < .85) return [ri(6, 9), 2];
-  if (r < .97) return [ri(10, 14), 3];
-  return [ri(18, 24), 4];
+  if (r < .40) return [ri(4, 7), 1];
+  if (r < .80) return [ri(8, 12), 2];
+  if (r < .95) return [ri(13, 18), 3];
+  return [ri(20, 26), 4];
 }
+const bonusN = () => { const r = rnd(); return r < .6 ? 1 : r < .9 ? 2 : 3; };
 const MSG = {
   sou: [
     [["小さなつまずきがあっても、それで厄落とし完了。午後からは流れが戻ります。", "いつもより5分早く家を出る"], ["焦るほど空回りしやすい日。ひとつずつ片付ければ大丈夫。", "やることを3つだけ紙に書く"]],
@@ -364,12 +380,12 @@ const ITEMS = ["ハンカチ", "腕時計", "ボールペン", "キーホルダ�
 const COLORS = [["ゴールド", "#ffcf4a"], ["スカイブルー", "#6fc3ff"], ["ミントグリーン", "#7dffb0"], ["コーラルピンク", "#ff7a8a"], ["ラベンダー", "#b99bff"], ["ホワイト", "#ffffff"], ["ネイビー", "#2b3a8a"], ["オレンジ", "#ff9d2e"], ["レッド", "#ff4d5e"], ["ベージュ", "#e3cfa6"], ["ターコイズ", "#2fd3c8"], ["シルバー", "#c9cfd8"]];
 const TIMES = ["7時〜9時", "9時〜11時", "11時〜13時", "13時〜15時", "15時〜17時", "17時〜19時", "19時〜21時", "21時〜23時"];
 const PLACES = ["コンビニ", "駅のホーム", "公園", "本屋", "カフェ", "キッチン", "ベランダ", "スーパー", "会社のデスク", "電車の中", "玄関", "お風呂"];
-const RANKS = [
-  { min: 75, r: "天運", t: "最高の一日！ 今日のあなたは無敵です", c: "#ff9de0" },
-  { min: 62, r: "大吉日", t: "追い風いっぱい。攻めるほど運が開く日", c: "#ffd76a" },
-  { min: 50, r: "吉日", t: "いい流れの日。チャンスは逃さずに", c: "#6dffb0" },
-  { min: 38, r: "平穏", t: "ふつうが一番。穏やかに過ごせる日", c: "#7cc4ff" },
-  { min: 0, r: "充電", t: "充電の日。明日の大吉に向けて力をためよう", c: "#a3a8c2" }
+let RANKS = [
+  { q: .92, r: "天運", t: "最高の一日！ 今日のあなたは無敵です", c: "#ff9de0" },
+  { q: .75, r: "大吉日", t: "追い風いっぱい。攻めるほど運が開く日", c: "#ffd76a" },
+  { q: .45, r: "吉日", t: "いい流れの日。チャンスは逃さずに", c: "#6dffb0" },
+  { q: .15, r: "平穏", t: "ふつうが一番。穏やかに過ごせる日", c: "#7cc4ff" },
+  { q: 0, r: "充電", t: "充電の日。明日の大吉に向けて力をためよう", c: "#a3a8c2" }
 ];
 
 // ---- 保存 ----
@@ -379,28 +395,27 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(D)); } catch
 const todayKey = () => ymd(new Date());
 function prevStreak() { const d = new Date(); let n = 0; for (;;) { d.setDate(d.getDate() - 1); const v = D.days[ymd(d)]; if (v && v.done) n++; else break; } return n; }
 const boostPct = () => Math.min(8, Math.max(0, (prevStreak() - 1) * 2)); // 3日目から +2%ずつ（最大+8%）
-const RUSH_P = 9; // 1つの鳥居で大開運タイムに入る確率（%）
+const fresh = () => ({ pts: CATS.map(() => ri(2, 14)), used: 0, total: BASE, bonus: [], gold: rnd() * 100 < GOLD_P, omamori: 1, done: 0, m: CATS.map(() => ri(0, 1)) });
 function day() {
   const k = todayKey();
-  if (!D.days[k]) D.days[k] = { pts: CATS.map(() => ri(2, 14)), gate: 0, rush: null, chain: 0, omamori: 1, done: 0, m: CATS.map(() => ri(0, 1)) };
+  if (!D.days[k]) D.days[k] = Object.assign(fresh(), { tries: 0 });
   return D.days[k];
 }
-// このアプリの確率で、平均運気の分布を作っておく（上位○%の目安）
+// この占いの確率で、平均運気の分布を作る（上位○%・ランクの目安。お守りは入れない）
 const DIST = (() => {
   const out = [];
   for (let n = 0; n < 3000; n++) {
-    const p = CATS.map(() => ri(2, 14));
-    let g = 0, rush = null;
-    while (g < GATES || rush) {
-      const r = !!rush;
-      p.forEach((v, i) => p[i] = Math.min(100, v + gain(r)[0]));
-      if (rush) { if (rnd() * 100 >= rush) rush = null; }
-      else { g++; if (rnd() * 100 < RUSH_P) rush = pick([55, 60, 65, 70]); }
+    const p = CATS.map(() => ri(2, 14)); let used = 0, total = BASE;
+    while (used < total) {
+      const g = rnd() * 100 < GOLD_P;
+      p.forEach((v, i) => p[i] = Math.min(100, v + gain(g)[0]));
+      used++; if (rnd() * 100 < BONUS_P) total += bonusN();
     }
     out.push(p.reduce((a, b) => a + b, 0) / 6);
   }
   return out.sort((a, b) => a - b);
 })();
+RANKS.forEach(R => R.min = R.q ? DIST[Math.floor(DIST.length * R.q)] : 0);
 function topPct(avg) { let lo = 0; while (lo < DIST.length && DIST[lo] <= avg) lo++; return Math.max(0.1, Math.round((1 - lo / DIST.length) * 1000) / 10); }
 const avgOf = p => p.reduce((a, b) => a + b, 0) / 6;
 
@@ -420,8 +435,8 @@ const S = {
   go: () => { tone(392, 0, .5, "sine", .1); tone(588, .05, .6, "sine", .07); },
   stop: g => tone([520, 660, 784, 1047, 1319][g], 0, .18, "triangle", [.06, .08, .1, .12, .12][g]),
   up: n => { [784, 988, 1175, 1568, 1976].slice(0, 2 + n).forEach((f, i) => tone(f, i * .06, .3, "triangle", .1)); },
-  rush: () => { [523, 659, 784, 1047, 1319, 1568, 2093].forEach((f, i) => tone(f, i * .07, .4, "square", .05)); S.bell(); },
-  end: () => { tone(392, 0, .3, "triangle", .1); tone(330, .15, .5, "triangle", .1); },
+  bonus: () => { [523, 659, 784, 1047, 1319, 1568, 2093].forEach((f, i) => tone(f, i * .07, .4, "triangle", .08)); S.bell(); },
+  gold: () => { tone(880, 0, .6, "sine", .1); tone(1318, .1, .8, "sine", .08); S.bell(); },
   omamori: () => { tone(1046, 0, .8, "sine", .1); tone(1568, .1, .9, "sine", .07); },
   win: big => { [523, 659, 784, 1047, 1319, 1568].slice(0, big ? 6 : 3).forEach((f, i) => tone(f, i * .08, .5, "triangle", .1)); if (big) S.bell(); },
   btn: () => { tone(988, 0, .08); tone(1319, .06, .12); }
@@ -463,13 +478,14 @@ sizeStars(); sizeFx(); requestAnimationFrame(drawStars);
 function show(id) { document.querySelectorAll(".screen").forEach(s => s.classList.toggle("on", s.id === id)); scrollTo(0, 0); }
 const dateLabel = () => { const n = new Date(); return (n.getMonth() + 1) + "月" + n.getDate() + "日（" + WD[n.getDay()] + "）"; };
 function titleScreen() {
-  document.body.classList.remove("rush");
-  $("today").textContent = dateLabel();
+  document.body.classList.remove("gold");
+  $("today").textContent = dateLabel() + "の運勢";
+  $("six").innerHTML = CATS.map(c => `<div>${IC[c.k]}${c.n}</div>`).join("");
   const b = boostPct();
   $("boost").hidden = !b;
-  if (b) $("boost").textContent = `🔥 ${prevStreak() + 1}日連続ボーナス！ 大開運タイムに入りやすくなっています`;
+  if (b) $("boost").textContent = `🔥 ${prevStreak() + 1}日連続！ 回数が増えやすくなっています`;
   const d = D.days[todayKey()];
-  $("start").firstChild.textContent = d && d.gate ? "続きから参る" : "参道を進む";
+  $("start").firstChild.textContent = d && d.used ? "続きから占う" : "占う";
   show("sTitle");
 }
 $("start").onclick = () => { ac(); S.btn(); startDraw(false); };
@@ -477,28 +493,27 @@ $("quick").onclick = () => { ac(); S.btn(); startDraw(true); };
 
 // ---- 盤面 ----
 function buildBoard() {
-  $("board").innerHTML = CATS.map((c, i) => `<div class="pn" data-i="${i}"><div class="hd">${IC[c.k]}${c.n}<span class="tier"></span></div><div class="mid"><div class="reel">？</div><div class="pts"><span></span><small>運気</small></div></div><div class="gauge"><i></i>${TIERS.slice(1).map(t => `<b style="left:${t.min}%"></b>`).join("")}</div><div class="up"></div></div>`).join("");
+  $("board").innerHTML = CATS.map((c, i) => `<div class="pn" data-i="${i}"><div class="hd">${IC[c.k]}${c.n}</div><span class="tier"></span><div class="reel">？</div><div class="ft"><b></b><div class="gauge"><i></i></div></div><div class="up"></div></div>`).join("");
 }
 function paintPanel(i, keepReel) {
   const d = day(), v = d.pts[i], t = tierOf(v), el = $("board").children[i];
   el.className = "pn t" + t + (el.classList.contains("pick") ? " pick" : "");
   el.querySelector(".tier").textContent = TIERS[t].n;
-  el.querySelector(".pts span").textContent = v;
+  el.querySelector(".ft b").textContent = v;
   el.querySelector(".gauge i").style.width = Math.min(100, v) + "%";
   if (!keepReel) { const r = el.querySelector(".reel"); r.className = "reel"; r.textContent = "？"; }
 }
 function paintTop() {
-  const d = day();
-  $("path").innerHTML = Array.from({ length: GATES }, (_, i) => TORII.replace("<svg", `<svg class="${i < d.gate ? "done" : i === d.gate && !d.rush ? "now" : ""}"`)).join("");
-  $("gatelbl").innerHTML = d.gate >= GATES && !d.rush ? "参道を参り終えました" : d.rush ? `大開運タイム<small>鳥居を使わずに参拝</small>` : `${KANJI[d.gate]}の鳥居<small>${d.gate + 1} / ${GATES}</small>`;
-  $("rushbar").hidden = !d.rush;
-  if (d.rush) $("rushbar").innerHTML = `大開運タイム ${d.chain}連<small>継続率 ${d.rush}%</small>`;
-  document.body.classList.toggle("rush", !!d.rush);
+  const d = day(), left = d.total - d.used;
+  $("path").innerHTML = Array.from({ length: d.total }, (_, i) => TORII.replace("<svg", `<svg class="${i < d.used ? "done" : i === d.used ? "now left" : "left"}${d.bonus.includes(i) ? " bonus" : ""}"`)).join("");
+  $("remain").innerHTML = left + "<span>回</span>";
   const avg = avgOf(d.pts);
   $("nowScore").textContent = Math.round(avg);
   $("nowRank").textContent = d.pts.filter(v => tierOf(v) >= 4).length + " / 6";
-  $("go").classList.toggle("rb", !!d.rush);
-  $("go").innerHTML = d.gate >= GATES && !d.rush ? "<b>結果</b>を見る" : "<b>参る</b>" + (d.rush ? "大開運" : "タップ");
+  const end = left <= 0;
+  $("go").className = "go" + (d.gold && !end ? " gold" : "");
+  $("go").innerHTML = end ? "<b>結果</b>を見る" : d.gold ? "<b>押す</b>金の鳥居" : "<b>押す</b>運勢アップ";
+  document.body.classList.toggle("gold", !!d.gold && !end);
   $("omamori").disabled = !d.omamori;
   $("omamori").textContent = d.omamori ? "お守り（+15）" : "お守り 使用済み";
 }
@@ -506,80 +521,74 @@ function startDraw(quick) {
   const d = day(); save();
   if (d.done) { finish(); return; }
   show("sDraw"); buildBoard(); CATS.forEach((_, i) => paintPanel(i)); paintTop();
-  $("hint").textContent = d.gate ? "" : "「参る」を押して、ひとつめの鳥居をくぐろう";
+  $("hint").textContent = d.used ? "" : "ボタンを押すと、6つの運勢が上がります";
+  $("all").disabled = false;
   if (quick) runAll();
 }
 
-// ---- 参る ----
+// ---- 押す ----
 let busy = false, fastMode = false, picking = false;
-$("go").onclick = () => { ac(); const d = day(); if (busy) return; if (d.gate >= GATES && !d.rush) { finish(); return; } step(); };
+$("go").onclick = () => { ac(); const d = day(); if (busy) return; if (d.used >= d.total) { finish(); return; } step(); };
 $("all").onclick = () => {
   ac(); fastMode = true; $("all").disabled = true;
   const w = setInterval(() => { if (!busy) { clearInterval(w); runAll(); } }, 80);
 };
 async function runAll() {
   fastMode = true; $("all").disabled = true;
-  while (!busy) { const d = day(); if (d.gate >= GATES && !d.rush) break; await step(); }
-  setTimeout(finish, 500);
+  for (;;) { const d = day(); if (d.used >= d.total) break; await step(); }
+  setTimeout(finish, 450);
 }
 async function step() {
   if (busy) return;
   busy = true; picking = false; document.querySelectorAll(".pn.pick").forEach(p => p.classList.remove("pick"));
-  const d = day(), rush = !!d.rush, F = fastMode;
-  $("hint").textContent = "";
-  $("go").disabled = true;
-  // この参拝で上がる量と、大開運タイムの抽選を先に決める
-  const gs = CATS.map(() => gain(rush));
-  let enter = 0, cont = true;
-  if (rush) { d.chain++; cont = rnd() * 100 < d.rush; }
-  else { d.gate++; if (rnd() * 100 < RUSH_P + boostPct()) enter = pick([55, 60, 65, 70]); }
+  const d = day(), F = fastMode, gold = d.gold;
+  $("hint").textContent = ""; $("go").disabled = true;
+  const gs = CATS.map(() => gain(gold));
   const before = d.pts.map(v => tierOf(v));
-  // 予兆（大開運タイムに入るとき、たまに先に知らせる）
-  if (!F && enter && rnd() < .5) { cutin("gold", "大開運の気配…！"); S.bell(); buzz(30); await sleep(900); }
-  if (!F) S.go();
-  // 6つの枠を回して、左上から順に止める
+  // 回数が増えるか（先に決める）
+  const add = rnd() * 100 < BONUS_P + boostPct() ? bonusN() : 0;
+  if (!F) { if (gold) { S.gold(); } else S.go(); }
   const reels = [...$("board").querySelectorAll(".reel")];
   reels.forEach(r => { r.className = "reel spin"; });
   const iv = setInterval(() => reels.forEach(r => { if (r.classList.contains("spin")) r.textContent = "+" + ri(0, 25); }), 55);
-  await sleep(F ? 180 : 520);
+  await sleep(F ? 150 : 480);
   for (let i = 0; i < 6; i++) {
     const [v, g] = gs[i], r = reels[i];
     r.className = "reel g" + g; r.textContent = "+" + v;
-    if (!F) { S.stop(g); if (g === 4) { buzz(40); } }
+    if (!F) { S.stop(g); if (g === 4) buzz(40); }
     d.pts[i] = Math.min(100, d.pts[i] + v);
     paintPanel(i, true);
     const t = tierOf(d.pts[i]);
-    if (t > before[i]) rankUp(i, before[i], t, F);
-    await sleep(F ? 35 : g >= 3 ? 260 : 150);
+    if (t > before[i]) rankUp(i, t, F);
+    await sleep(F ? 30 : g >= 3 ? 240 : 140);
   }
   clearInterval(iv);
-  // 大開運タイムの出入り
-  if (rush) {
-    if (!cont) {
-      if (!F) { cutin("shu", `大開運タイム 終了<small>${d.chain}連の参拝で運気アップ</small>`); S.end(); }
-      d.rush = null; d.chain = 0;
-    }
-  } else if (enter) {
-    d.rush = enter; d.chain = 0;
-    if (!F) { cutin("rainbow", `大開運タイム 突入！<small>継続率 ${enter}%</small>`); flash("rainbow"); S.rush(); buzz([60, 40, 120]); const r = $("board").getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2, 120, ["#ff8a9a", "#ffd27a", "#fff58a", "#8dffb8", "#8ddcff", "#b9a0ff"], 1.2); }
+  d.used++;
+  if (add) {
+    for (let k = 0; k < add; k++) d.bonus.push(d.total + k);
+    d.total += add;
+    if (!F) { cutin("rainbow", `鳥居が${add}つ増えた！<small>あと${d.total - d.used}回</small>`); flash("rainbow"); S.bonus(); buzz([60, 40, 120]); const r = $("path").getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2, 80, ["#ff8a9a", "#ffd27a", "#fff58a", "#8dffb8", "#8ddcff", "#b9a0ff"], 1); }
   }
+  // 次が金の鳥居か（先に知らせる）
+  d.gold = d.used < d.total && rnd() * 100 < GOLD_P;
   save(); paintTop();
-  if (!F && (enter || (rush && !cont))) await sleep(1500);
-  const done = d.gate >= GATES && !d.rush;
-  if (done && !F) $("hint").textContent = "7つの鳥居をくぐり終えました。「結果を見る」をどうぞ";
+  if (!F && add) await sleep(1300);
+  if (!F && d.gold) { cutin("gold", "次は 金の鳥居！<small>運気が大きく上がる</small>"); S.gold(); await sleep(1100); }
+  const left = d.total - d.used;
+  if (!F) $("hint").textContent = left <= 0 ? "回数を使い切りました。「結果を見る」をどうぞ" : left === 1 ? "あと1回！" : "";
   $("go").disabled = false;
   busy = false;
 }
-function rankUp(i, from, to, F) {
+function rankUp(i, to, F) {
   const el = $("board").children[i], u = el.querySelector(".up");
-  u.textContent = TIERS[to].n + " UP!"; u.className = "up"; void u.offsetWidth; u.className = "up on";
+  u.textContent = TIERS[to].n + "UP!"; u.className = "up"; void u.offsetWidth; u.className = "up on";
   if (F) return;
   el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");
   S.up(to >= 4 ? 3 : 1);
   const r = el.getBoundingClientRect();
   if (to === 5) { flash("rainbow"); burst(r.left + r.width / 2, r.top + r.height / 2, 90, ["#ff8a9a", "#ffd27a", "#fff58a", "#8dffb8", "#8ddcff", "#b9a0ff", "#fff"], 1); buzz([50, 30, 90]); }
   else if (to === 4) { flash("gold"); burst(r.left + r.width / 2, r.top + r.height / 2, 50, ["#ffd76a", "#fff1b8", "#d9482b"], .9); buzz(40); }
-  else burst(r.left + r.width / 2, r.top + r.height / 2, 14, ["#fff", "#e9c46a"], .5);
+  else burst(r.left + r.width / 2, r.top + r.height / 2, 12, ["#fff", "#e9c46a"], .5);
 }
 // お守り：好きな運を選んで +15
 $("omamori").onclick = () => {
@@ -587,7 +596,7 @@ $("omamori").onclick = () => {
   picking = !picking;
   $("omamori").classList.toggle("on", picking);
   document.querySelectorAll(".pn").forEach(p => p.classList.toggle("pick", picking));
-  $("hint").textContent = picking ? "運気を+15したい運をタップしてください" : "";
+  $("hint").textContent = picking ? "+15したい運勢をタップしてください" : "";
 };
 $("board").onclick = e => {
   const p = e.target.closest(".pn"); if (!p || !picking) return;
@@ -596,7 +605,7 @@ $("board").onclick = e => {
   picking = false; $("omamori").classList.remove("on"); document.querySelectorAll(".pn").forEach(q => q.classList.remove("pick"));
   const r = p.querySelector(".reel"); r.className = "reel g3"; r.textContent = "+15";
   S.omamori(); paintPanel(i, true);
-  const to = tierOf(d.pts[i]); if (to > from) rankUp(i, from, to, false);
+  const to = tierOf(d.pts[i]); if (to > from) rankUp(i, to, false);
   $("hint").textContent = CATS[i].n + "にお守りの力 +15"; paintTop();
 };
 
@@ -605,49 +614,50 @@ function finish() {
   const d = day();
   if (!d.done) {
     const col = pick(COLORS);
-    d.lucky = { item: pick(ITEMS), color: col[0], hex: col[1], num: 1 + Math.floor(rnd() * 9), time: pick(TIMES), place: pick(PLACES) };
+    d.lucky = { item: pick(ITEMS), color: col[0], hex: col[1], time: pick(TIMES), place: pick(PLACES) };
     d.score = Math.round(avgOf(d.pts)); d.done = 1; save();
   }
-  fastMode = false; $("all").disabled = false; document.body.classList.remove("rush");
+  fastMode = false; document.body.classList.remove("gold");
   show("sResult");
   $("today2").textContent = dateLabel() + "の運勢";
   const R = RANKS.find(x => d.score >= x.min);
   $("stamp").textContent = R.r; $("stamp").className = "stamp";
   $("rtitle").textContent = R.t;
-  $("pct").innerHTML = `参った人の中で <b>上位 ${topPct(avgOf(d.pts))}%</b>`;
+  $("pct").innerHTML = `占った人の中で <b>上位 ${topPct(avgOf(d.pts))}%</b>`;
   const ti = i => tierOf(d.pts[i]);
   const msg = i => MSG[CATS[i].k][TIERS[ti(i)].m][d.m[i]];
-  $("list").innerHTML = CATS.map((c, i) => `<div class="row t${ti(i)}">${IC[c.k]}<span class="nm">${c.n}<small>運気 ${d.pts[i]}</small></span><span class="tr">${TIERS[ti(i)].n}</span><span class="ms">${msg(i)[0]}</span></div>`).join("");
+  $("list").innerHTML = CATS.map((c, i) => `<div class="row t${ti(i)}">${IC[c.k]}<span class="nm">${c.n}</span><span class="tr">${TIERS[ti(i)].n}</span><span class="ms">${msg(i)[0]}</span></div>`).join("");
+  let hi = 0; d.pts.forEach((v, i) => { if (v > d.pts[hi]) hi = i; });
   const Lk = d.lucky;
-  $("lucky").innerHTML = `<div><small>ラッキーアイテム</small><b>${Lk.item}</b></div><div><small>ラッキーカラー</small><b><span class="sw" style="background:${Lk.hex}"></span>${Lk.color}</b></div><div><small>ラッキータイム</small><b>${Lk.time}</b></div><div><small>ラッキーナンバー・場所</small><b>${Lk.num}・${Lk.place}</b></div>`;
-  let hi = 0, lo = 0;
-  d.pts.forEach((v, i) => { if (v > d.pts[hi]) hi = i; if (v < d.pts[lo]) lo = i; });
-  $("adv").innerHTML = `今日いちばん良いのは<b>${CATS[hi].n}（${TIERS[ti(hi)].n}）</b>。開運アクション「${msg(hi)[1]}」で、さらに運が上がります。` +
-    (ti(lo) <= 2 && lo !== hi ? `<br>${CATS[lo].n}は${TIERS[ti(lo)].n}。「${msg(lo)[1]}」を心がけると安心です。` : "");
+  $("lucky").innerHTML = `<div><small>ラッキーアイテム</small><b>${Lk.item}</b></div><div><small>ラッキーカラー</small><b><span class="sw" style="background:${Lk.hex}"></span>${Lk.color}</b></div><div><small>ラッキータイム</small><b>${Lk.time}</b></div><div><small>開運アクション（${CATS[hi].n}）</small><b>${msg(hi)[1]}</b></div>`;
+  const left = TRIES - d.tries;
+  $("again").disabled = left <= 0;
+  $("again").textContent = left > 0 ? `やり直す（あと${left}回）` : "やり直しは明日";
   shareLinks(d, R);
   let sk = 1; { const x = new Date(); for (;;) { x.setDate(x.getDate() - 1); const v = D.days[ymd(x)]; if (v && v.done) sk++; else break; } }
-  $("streak").innerHTML = sk >= 2 ? `🔥 <b>${sk}</b>日連続！ 明日も参ると大開運タイムに入りやすくなります` : "毎日続けると、大開運タイムに入りやすくなります";
-  const days = []; for (let i = 6; i >= 0; i--) { const x = new Date(); x.setDate(x.getDate() - i); days.push(x); }
-  $("week").innerHTML = days.map(x => {
-    const v = D.days[ymd(x)], r = v && v.done ? RANKS.find(q => v.score >= q.min) : null;
-    return `<div><i class="${r ? "has" : ""}" style="${r ? "--tc:" + r.c : ""}">${r ? v.score : ""}</i>${x.getMonth() + 1}/${x.getDate()}</div>`;
-  }).join("");
-  const el = $("score"), target = d.score, t0 = performance.now(), dur = 1500; let v = -1;
+  $("streak").innerHTML = sk >= 2 ? `🔥 ${sk}日連続` : "";
+  const el = $("score"), target = d.score, t0 = performance.now(), dur = 1300; let v = -1;
   (function f(now) {
     const p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 3), nv = Math.round(target * e);
     if (nv !== v) { v = nv; el.innerHTML = v + "<small>%</small>"; if (v % 3 === 0) S.click(); }
     if (p < 1) return requestAnimationFrame(f);
     $("stamp").className = "stamp on"; tone(196, 0, .25, "triangle", .12); buzz(50);
-    const r = el.getBoundingClientRect();
-    if (d.score >= 62) { flash(d.score >= 75 ? "rainbow" : "gold"); burst(r.left + r.width / 2, r.top + r.height / 2, d.score >= 75 ? 170 : 100, ["#ffd76a", "#d9482b", "#6dffb0", "#7cc4ff", "#fff", "#ff9de0"], 1.3); S.win(true); }
-    else S.win(false);
+    const r = el.getBoundingClientRect(), big = R.q >= .75;
+    if (big) { flash(R.q >= .92 ? "rainbow" : "gold"); burst(r.left + r.width / 2, r.top + r.height / 2, R.q >= .92 ? 170 : 100, ["#ffd76a", "#d9482b", "#6dffb0", "#7cc4ff", "#fff", "#ff9de0"], 1.3); }
+    S.win(big);
   })(t0);
 }
+$("again").onclick = () => {
+  const d = day(); if (d.tries >= TRIES) return;
+  const tries = d.tries + 1;
+  D.days[todayKey()] = Object.assign(fresh(), { tries });
+  save(); S.btn(); startDraw(false);
+};
 function shareLinks(d, R) {
   const line = CATS.map((c, i) => c.n + "：" + TIERS[tierOf(d.pts[i])].n).join(" / ");
-  const text = `今日の開運まいり\nドパ度 ${d.score}%【${R.r}】上位${topPct(avgOf(d.pts))}%\n${line}\nラッキーアイテム：${d.lucky.item}`;
+  const text = `今日の運勢\nドパ度 ${d.score}%【${R.r}】上位${topPct(avgOf(d.pts))}%\n${line}`;
   const url = location.protocol.startsWith("http") && !/127\.0\.0\.1|localhost/.test(location.host) ? location.origin + location.pathname : "https://uranai.hibitool.com/";
-  $("xshare").href = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(text) + "&url=" + encodeURIComponent(url) + "&hashtags=" + encodeURIComponent("開運まいり");
+  $("xshare").href = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(text) + "&url=" + encodeURIComponent(url) + "&hashtags=" + encodeURIComponent("今日の運勢");
   $("copy").onclick = async () => { try { await navigator.clipboard.writeText(text + "\n" + url); toast("コピーしました"); } catch (e) { toast("コピーできませんでした"); } };
 }
 function toast(t) { const el = $("toast"); el.textContent = t; el.className = "toast on"; setTimeout(() => el.className = "toast", 1600); }
