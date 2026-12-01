@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>開運リーチ｜今日の運勢をパチンコ風に回す占い・七七七で超大吉</title>
-<meta name="description" content="今日の運勢を、パチンコ台のリールを回して占う無料の占い。総合運・仕事運・金運・恋愛運・健康運・対人運の6回転。保留変化・リーチ・激アツのカットイン・PUSHボタン、七がそろえば超大吉。「一気に回す」でまとめて結果もわかります。1日1回・登録不要。">
-<meta property="og:title" content="開運リーチ｜今日の運勢を回す">
+<title>開運ルーレット｜今日の運勢を6つの運ごとに占う・大吉が出るまでドキドキ</title>
+<meta name="description" content="今日の運勢を、総合運・仕事運・金運・恋愛運・健康運・対人運の6つに分けて、ルーレットで占う無料の占い。回るドラムが「大吉」で止まるか最後までドキドキ。結果ごとのひとことと開運アクション、今日のドパ度とラッキーアイテムがわかります。1日1回・登録不要。">
+<meta property="og:title" content="開運ルーレット｜今日の運勢を6つの運ごとに占う">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#14001f">
+<meta name="theme-color" content="#101633">
 <link rel="canonical" href="https://uranai.hibitool.com/">
 <meta property="og:url" content="https://uranai.hibitool.com/">
 <meta property="og:image" content="https://uranai.hibitool.com/og-image.png">
@@ -17,239 +17,201 @@
 <link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
-<meta name="apple-mobile-web-app-title" content="開運リーチ">
+<meta name="apple-mobile-web-app-title" content="開運ルーレット">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Yuji+Syuku&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#14001f;--ink:#fff5fd;--sub:#c4a9d6;--pink:#ff3fb4;--cyan:#33e6ff;--gold:#ffd24d;--line:rgba(255,255,255,.14)}
+:root{--bg:#101633;--ink:#fbf5e6;--sub:#b9b3cf;--gold:#e9c46a;--gold2:#c9962c;--shu:#d9482b;--line:rgba(233,196,106,.25)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
 html,body{margin:0}
-body{background:radial-gradient(90% 60% at 50% 0%,#4a0a5e 0%,#22003a 45%,var(--bg) 80%) fixed;color:var(--ink);font-family:"Zen Maru Gothic",system-ui,sans-serif;font-weight:500;overflow-x:hidden;min-height:100vh}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;background:
-  linear-gradient(transparent 0 calc(100% - 1px),rgba(255,63,180,.12) 0) 0 0/100% 38px,
-  linear-gradient(90deg,transparent 0 calc(100% - 1px),rgba(51,230,255,.08) 0) 0 0/38px 100%;mask:linear-gradient(transparent 30%,#000)}
+body{background:radial-gradient(100% 70% at 50% 0%,#2a2f6b 0%,#171c45 45%,var(--bg) 80%) fixed;color:var(--ink);font-family:"Zen Maru Gothic",system-ui,sans-serif;font-weight:500;overflow-x:hidden;min-height:100vh}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+#stars{position:fixed;inset:0;z-index:0;pointer-events:none}
 #fx{position:fixed;inset:0;z-index:50;pointer-events:none;width:100%;height:100%}
 #flash{position:fixed;inset:0;z-index:40;pointer-events:none;opacity:0}
 #flash.white{background:#fff;animation:fl .45s ease-out}
-#flash.red{background:radial-gradient(circle,rgba(255,40,80,.9),rgba(255,0,60,0) 75%);animation:fl .7s ease-out}
-#flash.gold{background:radial-gradient(circle,rgba(255,225,120,.95),rgba(255,160,40,0) 75%);animation:fl .8s ease-out}
-#flash.rainbow{background:conic-gradient(#ff4d6d,#ffb84d,#fff35c,#5cff8d,#4dd2ff,#8a6bff,#ff4dd8,#ff4d6d);animation:fl 1.2s ease-out}
-@keyframes fl{0%{opacity:0}12%{opacity:.9}100%{opacity:0}}
-.screen{position:relative;z-index:1;max-width:480px;margin:0 auto;padding:14px 14px 30px;display:none;flex-direction:column;align-items:center}
+#flash.gold{background:radial-gradient(circle,rgba(255,225,140,.95),rgba(233,180,60,0) 75%);animation:fl .8s ease-out}
+#flash.rainbow{background:conic-gradient(#ff6d7d,#ffc76d,#fff27a,#7dffae,#7ddcff,#a98bff,#ff7de0,#ff6d7d);animation:fl 1.2s ease-out}
+@keyframes fl{0%{opacity:0}12%{opacity:.85}100%{opacity:0}}
+.screen{position:relative;z-index:1;max-width:480px;margin:0 auto;padding:14px 16px 30px;display:none;flex-direction:column;align-items:center}
 .screen.on{display:flex}
 .top{display:flex;justify-content:space-between;align-items:center;width:100%;font-size:12px;color:var(--sub)}
 .top button{font-size:12px;color:var(--sub);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
-.neon{font-family:"Dela Gothic One",sans-serif;font-weight:400}
 /* タイトル */
-h1{font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:clamp(46px,14vw,66px);line-height:1;margin:16px 0 0;color:#fff;letter-spacing:.02em;
-  text-shadow:0 0 6px #fff,0 0 14px var(--pink),0 0 30px var(--pink),0 0 52px #ff0090;animation:buzzlight 4s infinite}
-@keyframes buzzlight{0%,92%,100%{opacity:1}93%{opacity:.4}94%{opacity:1}96%{opacity:.6}97%{opacity:1}}
-.sub{font-family:"Dela Gothic One",sans-serif;font-size:14px;letter-spacing:.3em;color:var(--cyan);text-shadow:0 0 10px var(--cyan);margin-top:8px}
-.lead{font-size:15px;font-weight:700;text-align:center;margin:14px 0 0;line-height:1.7}
+.torii{width:120px;margin-top:18px}
+h1{font-family:"Yuji Syuku",serif;font-weight:400;font-size:clamp(44px,13vw,60px);line-height:1.1;margin:8px 0 0;color:var(--gold);text-shadow:0 2px 0 #6b4a10,0 0 24px rgba(233,196,106,.45)}
+.sub{font-size:13px;letter-spacing:.3em;color:var(--sub);margin-top:6px}
+.lead{font-size:15px;font-weight:700;text-align:center;margin:18px 0 0;line-height:1.8}
 .lead em{font-style:normal;color:var(--gold)}
-.legend{display:flex;justify-content:center;gap:6px;margin-top:12px;font-size:11px;color:var(--sub);flex-wrap:wrap}
-.legend span{display:flex;align-items:center;gap:3px}
-.boost{margin-top:12px;font-size:13px;font-weight:900;padding:5px 14px;border-radius:999px;background:rgba(255,63,180,.18);border:1px solid var(--pink);box-shadow:0 0 14px rgba(255,63,180,.5);animation:pul 1.2s ease-in-out infinite}
-@keyframes pul{50%{transform:scale(1.05)}}
+.six{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;width:100%;margin-top:16px}
+.six div{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:12px;line-height:1.35}
+.six svg{width:26px;height:26px;flex:none}
+.six b{display:block;font-size:14px}
+.six small{color:var(--sub);font-size:11px}
+.boost{margin-top:14px;font-size:13px;font-weight:900;padding:5px 14px;border-radius:999px;background:rgba(217,72,43,.2);border:1px solid var(--shu);animation:pul 1.4s ease-in-out infinite}
+@keyframes pul{50%{transform:scale(1.04)}}
 .btns{display:flex;flex-direction:column;gap:10px;width:100%;max-width:340px;margin-top:18px}
-.big{padding:16px;border-radius:14px;font-weight:900;font-size:18px;letter-spacing:.06em;color:#2b0016;
-  background:linear-gradient(180deg,#fff0a0,var(--gold) 45%,#ff9d2e);box-shadow:0 5px 0 #8a3c00,0 0 26px rgba(255,200,60,.5);transition:transform .08s}
-.big:active{transform:translateY(4px);box-shadow:0 1px 0 #8a3c00}
-.big.alt{color:#fff;background:linear-gradient(180deg,#5ef3ff,#1aa3d6);box-shadow:0 5px 0 #0b5577,0 0 22px rgba(51,230,255,.5)}
-.big small{display:block;font-size:11px;font-weight:700;letter-spacing:0;opacity:.8}
+.big{padding:15px;border-radius:14px;font-weight:900;font-size:18px;letter-spacing:.06em;color:#3a2200;background:linear-gradient(180deg,#fbe7a6,var(--gold) 50%,var(--gold2));box-shadow:0 5px 0 #7a5410,0 0 22px rgba(233,196,106,.35);transition:transform .08s}
+.big:active{transform:translateY(4px);box-shadow:0 1px 0 #7a5410}
+.big.alt{color:var(--ink);background:linear-gradient(180deg,#e9654a,var(--shu));box-shadow:0 5px 0 #7d2412}
+.big small{display:block;font-size:11px;font-weight:700;letter-spacing:0;opacity:.85}
 .note{font-size:11px;color:var(--sub);margin-top:14px;text-align:center}
-/* 台 */
-.machine{position:relative;width:100%;margin-top:10px;padding:14px 12px 12px;border-radius:26px 26px 18px 18px;
-  background:linear-gradient(160deg,#ffe3fb 0%,#c9a0d8 12%,#5b2a78 40%,#2a0c40 70%,#7e3a9a 100%);box-shadow:inset 0 0 0 2px rgba(255,255,255,.5),0 0 30px rgba(255,63,180,.35),0 10px 30px rgba(0,0,0,.6)}
-.lamps{position:absolute;inset:4px;border-radius:22px 22px 14px 14px;pointer-events:none}
-.lamps i{position:absolute;width:8px;height:8px;border-radius:50%;background:#ff7ad0;box-shadow:0 0 8px #ff3fb4;animation:lamp .9s steps(1) infinite}
-@keyframes lamp{50%{background:#33e6ff;box-shadow:0 0 8px #33e6ff}}
-.machine.fever .lamps i{animation-duration:.18s}
-.machine.gold .lamps i{background:#ffd24d;box-shadow:0 0 10px #ffd24d}
-.mtitle{text-align:center;font-family:"Dela Gothic One",sans-serif;font-size:13px;letter-spacing:.25em;color:#fff;text-shadow:0 0 8px var(--pink);margin-bottom:8px}
-.lcd{position:relative;height:270px;border-radius:14px;overflow:hidden;background:radial-gradient(120% 90% at 50% 20%,#2b2f8a,#0d0b33 70%);box-shadow:inset 0 0 0 3px #0a0618,inset 0 0 30px rgba(0,0,0,.7)}
-.lcd.dark{background:radial-gradient(120% 90% at 50% 50%,#3a0015,#05000a 70%)}
-.lcd.rb{background:conic-gradient(from var(--a,0deg),#5a0b4d,#0b2f5a,#0b5a3a,#5a4a0b,#5a0b4d)}
-.catbar{position:absolute;left:0;right:0;top:8px;text-align:center;font-weight:900;font-size:15px;z-index:3;text-shadow:0 0 8px rgba(0,0,0,.8)}
-.catbar small{font-size:11px;color:var(--sub);margin-left:6px}
-.reels{position:absolute;left:50%;top:54%;transform:translate(-50%,-50%);display:flex;gap:8px;z-index:2}
-.reel{position:relative;width:84px;height:180px;overflow:hidden;border-radius:10px;background:linear-gradient(#0003,#fff1 50%,#0003);box-shadow:inset 0 0 0 1px rgba(255,255,255,.15)}
-.reel::after{content:"";position:absolute;inset:0;background:linear-gradient(#0d0b33 0%,transparent 28%,transparent 72%,#0d0b33 100%);pointer-events:none}
-.lcd.dark .reel::after{background:linear-gradient(#05000a 0%,transparent 28%,transparent 72%,#05000a 100%)}
+/* 占う */
+.prog{display:flex;gap:4px;justify-content:center;margin-top:8px}
+.pg{width:50px;text-align:center;font-size:10px;color:var(--sub)}
+.pg i{display:flex;align-items:center;justify-content:center;width:40px;height:40px;margin:0 auto 2px;border-radius:50%;border:1.5px solid rgba(255,255,255,.18);background:rgba(255,255,255,.04);font-style:normal;transition:.3s}
+.pg i svg{width:20px;height:20px;opacity:.5}
+.pg.done i{border-color:var(--tc);background:rgba(0,0,0,.25)}
+.pg.done i svg{display:none}
+.pg.done i::after{content:attr(data-t);font-family:"Yuji Syuku",serif;font-size:12px;color:var(--tc)}
+.pg.cur i{border-color:var(--gold);box-shadow:0 0 0 2px rgba(233,196,106,.35)}
+.pg.cur i svg{opacity:1}
+.pg.cur{color:var(--ink);font-weight:700}
+.cathead{text-align:center;margin-top:12px}
+.cathead .ic svg{width:44px;height:44px}
+.cathead h2{margin:0;font-size:28px;font-weight:900;letter-spacing:.08em}
+.cathead p{margin:0;font-size:13px;color:var(--sub)}
+.frame{position:relative;width:100%;max-width:320px;margin-top:14px;padding:12px;border-radius:20px;background:linear-gradient(180deg,#2a2148,#1a1535);border:2px solid var(--gold2);box-shadow:0 0 0 5px #0d1130,0 0 0 7px rgba(233,196,106,.4),0 12px 30px rgba(0,0,0,.5)}
+.frame::before,.frame::after{content:"";position:absolute;top:-11px;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffd9a0,var(--shu) 60%,#6d1a0b);box-shadow:0 0 12px rgba(255,120,60,.7)}
+.frame::before{left:18px}.frame::after{right:18px}
+.frame.glow-1{box-shadow:0 0 0 5px #0d1130,0 0 0 7px #6fb6ff,0 0 26px #6fb6ff}
+.frame.glow-2{box-shadow:0 0 0 5px #0d1130,0 0 0 7px #6dffb0,0 0 26px #6dffb0}
+.frame.glow-3{box-shadow:0 0 0 5px #0d1130,0 0 0 7px #ff6d5a,0 0 30px #ff6d5a}
+.frame.glow-4{box-shadow:0 0 0 5px #0d1130,0 0 0 7px #ffd76a,0 0 40px #ffd76a;animation:gl .6s ease-in-out infinite alternate}
+.frame.glow-5{animation:rbw 1.2s linear infinite}
+@keyframes gl{to{box-shadow:0 0 0 5px #0d1130,0 0 0 8px #fff1b8,0 0 60px #ffd76a}}
+@keyframes rbw{0%{box-shadow:0 0 0 5px #0d1130,0 0 0 8px #ff6d7d,0 0 50px #ff6d7d}33%{box-shadow:0 0 0 5px #0d1130,0 0 0 8px #fff27a,0 0 50px #fff27a}66%{box-shadow:0 0 0 5px #0d1130,0 0 0 8px #7ddcff,0 0 50px #7ddcff}100%{box-shadow:0 0 0 5px #0d1130,0 0 0 8px #ff6d7d,0 0 50px #ff6d7d}}
+.drum{position:relative;height:216px;overflow:hidden;border-radius:12px;background:#fbf5e6;cursor:pointer}
+.drum::after{content:"";position:absolute;inset:0;background:linear-gradient(#1a1535 0%,rgba(26,21,53,.55) 18%,transparent 33%,transparent 67%,rgba(26,21,53,.55) 82%,#1a1535 100%);pointer-events:none}
 .strip{position:absolute;left:0;right:0;top:0;will-change:transform}
-.sym{height:60px;display:flex;align-items:center;justify-content:center;font-family:"Dela Gothic One",sans-serif;font-size:42px;line-height:1}
-.reel.spin .strip{animation:spin .22s linear infinite;filter:blur(1.5px)}
-.reel.slow .strip{animation:spin 1s linear infinite;filter:none}
-.reel.slower .strip{animation:spin 2.2s linear infinite}
-@keyframes spin{from{transform:translateY(-420px)}to{transform:translateY(-840px)}}
-.reel.hit{box-shadow:inset 0 0 0 2px var(--gold),0 0 18px var(--gold)}
-.payline{position:absolute;left:8px;right:8px;top:54%;height:60px;transform:translateY(-50%);border-top:1px dashed rgba(255,255,255,.25);border-bottom:1px dashed rgba(255,255,255,.25);z-index:3;pointer-events:none}
-.ov{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:5;pointer-events:none}
-.reachtx{font-family:"Dela Gothic One",sans-serif;font-size:54px;color:#fff;text-shadow:0 0 10px #ff2a6d,0 0 30px #ff2a6d,0 4px 0 #7a0024;opacity:0;transform:scale(2)}
-.reachtx.on{animation:slam .9s ease-out forwards}
-@keyframes slam{0%{opacity:0;transform:scale(2.4)}25%{opacity:1;transform:scale(1)}75%{opacity:1}100%{opacity:0;transform:scale(1) translateY(-40px)}}
-.cut{position:absolute;left:-10%;right:-10%;top:50%;height:96px;transform:translateY(-50%) skewY(-7deg) translateX(-120%);display:flex;align-items:center;justify-content:center;font-family:"Dela Gothic One",sans-serif;font-size:50px;letter-spacing:.06em;z-index:6;pointer-events:none}
-.cut.red{background:linear-gradient(90deg,#5a0012,#ff1f4b 30%,#ff1f4b 70%,#5a0012);color:#fff;text-shadow:0 3px 0 #5a0012,0 0 20px #fff}
-.cut.gold{background:linear-gradient(90deg,#5a3a00,#ffd24d 30%,#fff2b0 50%,#ffd24d 70%,#5a3a00);color:#5a0012;text-shadow:0 2px 0 #fff}
-.cut.rainbow{background:linear-gradient(90deg,#ff4d6d,#ffb84d,#fff35c,#5cff8d,#4dd2ff,#8a6bff,#ff4dd8);color:#fff;text-shadow:0 3px 0 #3a0050,0 0 16px #fff}
-.cut.on{animation:cutin 1.4s cubic-bezier(.2,.9,.3,1) forwards}
-@keyframes cutin{0%{transform:translateY(-50%) skewY(-7deg) translateX(-120%)}22%{transform:translateY(-50%) skewY(-7deg) translateX(0)}78%{transform:translateY(-50%) skewY(-7deg) translateX(2%)}100%{transform:translateY(-50%) skewY(-7deg) translateX(130%)}}
-.giji{position:absolute;top:36px;right:12px;font-family:"Dela Gothic One",sans-serif;font-size:26px;color:var(--cyan);text-shadow:0 0 12px var(--cyan);z-index:6;opacity:0}
-.giji.on{animation:pop 1.4s ease-out forwards}
-@keyframes pop{0%{opacity:0;transform:scale(.4)}20%{opacity:1;transform:scale(1.3)}35%{transform:scale(1)}80%{opacity:1}100%{opacity:0}}
-.result{position:absolute;inset:0;z-index:7;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(5,0,15,.55);opacity:0;pointer-events:none;transition:opacity .2s}
-.result.on{opacity:1}
-.result .rt{font-family:"Dela Gothic One",sans-serif;font-size:78px;line-height:1;color:var(--tc);text-shadow:0 4px 0 rgba(0,0,0,.4),0 0 26px var(--tg);transform:scale(.3)}
-.result.on .rt{animation:boom .5s cubic-bezier(.3,1.7,.5,1) forwards}
-@keyframes boom{to{transform:scale(1)}}
-.result .rc{font-weight:900;font-size:14px;margin-bottom:6px}
-.result .rl{font-family:"Dela Gothic One",sans-serif;font-size:16px;margin-top:8px;letter-spacing:.2em;color:var(--tc)}
-.result.t4 .rt{background:linear-gradient(90deg,#ff7d93,#ffd36b,#fff57a,#7dffae,#7ddcff,#b29bff);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 0 12px rgba(255,255,255,.7))}
-.push{position:absolute;left:50%;bottom:6px;transform:translateX(-50%) scale(0);z-index:8;width:78px;height:78px;border-radius:50%;font-family:"Dela Gothic One",sans-serif;font-size:22px;color:#fff;
-  background:radial-gradient(circle at 35% 30%,#ff8fb0,#ff1f4b 55%,#8a0020);box-shadow:0 6px 0 #5a0012,0 0 0 4px #fff,0 0 30px #ff1f4b;transition:transform .25s cubic-bezier(.3,1.7,.5,1)}
-.push.on{transform:translateX(-50%) scale(1);animation:pushpul .5s ease-in-out infinite;pointer-events:auto}
-.push.gold{background:radial-gradient(circle at 35% 30%,#fff6c0,#ffd24d 55%,#a86a00);color:#5a0012;box-shadow:0 6px 0 #6a4000,0 0 0 4px #fff,0 0 30px #ffd24d}
-@keyframes pushpul{50%{box-shadow:0 6px 0 #5a0012,0 0 0 6px #fff,0 0 50px #ff1f4b}}
-/* 保留 */
-.holds{display:flex;justify-content:center;gap:10px;margin-top:12px;align-items:flex-end;min-height:44px}
-.hold{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;color:#fff;opacity:.95;transition:.3s}
-.hold i{width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#d8d8e8 60%,#8a8aa8);box-shadow:0 2px 4px rgba(0,0,0,.5)}
-.hold.cur i{width:32px;height:32px;box-shadow:0 0 0 2px #fff,0 0 16px #fff}
-.hold.used{opacity:.25}
-.hold.used i{background:#444!important;box-shadow:none!important}
-.h1 i{background:radial-gradient(circle at 35% 30%,#d8f6ff,#33a8ff 60%,#0b4c99)}
-.h2 i{background:radial-gradient(circle at 35% 30%,#dbffe9,#2fdc7a 60%,#0b7a3c)}
-.h3 i{background:radial-gradient(circle at 35% 30%,#ffd6de,#ff1f4b 60%,#8a0020);box-shadow:0 0 12px #ff1f4b}
-.h4 i{background:radial-gradient(circle at 35% 30%,#fffbe0,#ffd24d 55%,#a86a00);box-shadow:0 0 14px #ffd24d}
-.h5 i{background:conic-gradient(#ff4d6d,#ffb84d,#fff35c,#5cff8d,#4dd2ff,#8a6bff,#ff4dd8,#ff4d6d);box-shadow:0 0 16px #ff8fe0;animation:rot 1.2s linear infinite}
-@keyframes rot{to{transform:rotate(360deg)}}
-.hold.chg i{animation:chg .6s ease-out}
-@keyframes chg{0%{transform:scale(1.8);filter:brightness(2.5)}100%{transform:scale(1)}}
+.cell{height:72px;display:flex;align-items:center;justify-content:center;font-family:"Yuji Syuku",serif;font-size:46px;color:#2a2148}
+.cell.c3{color:var(--shu)}
+.cell.c4{background:linear-gradient(90deg,#ff5d7a,#ff9d2e,#d9a400,#2fb36a,#2a96d6,#7a5bff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cell.c0{color:#7a7e94}
+.window{position:absolute;left:4px;right:4px;top:72px;height:72px;border:3px solid var(--shu);border-radius:10px;pointer-events:none;z-index:2}
+.window::before,.window::after{content:"";position:absolute;top:50%;transform:translateY(-50%);border:9px solid transparent}
+.window::before{left:-3px;border-left-color:var(--shu)}
+.window::after{right:-3px;border-right-color:var(--shu)}
+.drum.spin .strip{filter:blur(1px)}
+.cover{position:absolute;left:4px;right:4px;top:72px;height:72px;border-radius:10px;background:linear-gradient(180deg,#d9482b,#a8331c);z-index:3;display:flex;align-items:center;justify-content:center;gap:10px;color:#fff;pointer-events:none;box-shadow:0 0 0 3px #e9c46a}
+.cover b{font-family:"Yuji Syuku",serif;font-weight:400;font-size:40px;line-height:1}
+.cover span{font-size:14px;font-weight:900;animation:pul 1.2s ease-in-out infinite}
+.omen{min-height:24px;margin-top:12px;font-size:16px;font-weight:900;text-align:center}
+.cut{position:fixed;left:-10%;right:-10%;top:42%;height:88px;transform:translateY(-50%) skewY(-5deg) translateX(-120%);display:flex;align-items:center;justify-content:center;font-family:"Yuji Syuku",serif;font-size:40px;z-index:45;pointer-events:none}
+.cut.gold{background:linear-gradient(90deg,transparent,#5a3a00 10%,#e9c46a 35%,#fff2c0 50%,#e9c46a 65%,#5a3a00 90%,transparent);color:#4a1a00;text-shadow:0 1px 0 #fff}
+.cut.shu{background:linear-gradient(90deg,transparent,#5a1206 10%,#d9482b 35%,#ff8a6a 50%,#d9482b 65%,#5a1206 90%,transparent);color:#fff;text-shadow:0 2px 0 #5a1206}
+.cut.rainbow{background:linear-gradient(90deg,transparent,#ff6d7d 10%,#ffc76d,#fff27a,#7dffae,#7ddcff,#a98bff 90%,transparent);color:#2a0050;text-shadow:0 1px 0 #fff}
+.cut.on{animation:cutin 1.5s cubic-bezier(.2,.9,.3,1) forwards}
+@keyframes cutin{0%{transform:translateY(-50%) skewY(-5deg) translateX(-120%)}22%{transform:translateY(-50%) skewY(-5deg) translateX(0)}78%{transform:translateY(-50%) skewY(-5deg) translateX(2%)}100%{transform:translateY(-50%) skewY(-5deg) translateX(130%)}}
+.pray{margin-top:10px;width:96px;height:96px;border-radius:50%;font-size:15px;font-weight:900;color:#3a2200;background:radial-gradient(circle at 35% 30%,#fff5d0,var(--gold) 55%,#8a5a10);box-shadow:0 5px 0 #6b4a10,0 0 0 4px rgba(255,255,255,.7),0 0 30px rgba(233,196,106,.8);animation:pul .7s ease-in-out infinite;line-height:1.3}
+.pray b{display:block;font-size:26px}
+.card{width:100%;margin-top:12px;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-align:center;opacity:0;transform:translateY(8px);transition:.35s}
+.card.on{opacity:1;transform:none}
+.card .ans{font-size:16px;font-weight:700}
+.card .ans b{font-family:"Yuji Syuku",serif;font-weight:400;font-size:42px;color:var(--tc);margin:0 4px;vertical-align:-5px;text-shadow:0 0 16px var(--tg)}
+.card.t4 .ans b{background:linear-gradient(90deg,#ff8a9a,#ffd27a,#fff58a,#8dffb8,#8ddcff,#b9a0ff);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+.card .stars{color:var(--tc);letter-spacing:3px;font-size:15px}
+.card .txt{font-size:14px;line-height:1.75;margin-top:6px;text-align:left}
+.card .txt small{display:block;color:var(--gold);font-size:12px;margin-top:3px}
 .ctrl{display:flex;gap:8px;width:100%;margin-top:12px}
-.ctrl button{flex:1;padding:11px 6px;border-radius:12px;font-weight:900;font-size:14px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.07);white-space:nowrap}
+.ctrl button{flex:1;padding:12px 6px;border-radius:12px;font-weight:900;font-size:14px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.06);white-space:nowrap}
 .ctrl button:disabled{opacity:.3}
-.ctrl .go{border:0;color:#2b0016;background:linear-gradient(180deg,#fff0a0,var(--gold) 45%,#ff9d2e);box-shadow:0 4px 0 #8a3c00}
-.msg{width:100%;margin-top:12px;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:14px;padding:11px 14px;font-size:14px;line-height:1.7;min-height:70px}
-.msg small{display:block;color:var(--gold);font-size:12px;margin-top:3px}
-.msg.dim{color:var(--sub);font-size:13px;text-align:center;display:flex;align-items:center;justify-content:center}
+.ctrl .go{border:0;color:#3a2200;background:linear-gradient(180deg,#fbe7a6,var(--gold) 50%,var(--gold2));box-shadow:0 4px 0 #7a5410}
+.ctrl.skips button{font-size:13px;padding:9px 6px;color:var(--sub)}
 /* 結果 */
 .rlabel{margin-top:14px;font-size:14px;color:var(--sub);letter-spacing:.2em}
-.score{font-family:"Dela Gothic One",sans-serif;font-size:96px;line-height:1;margin-top:4px;color:#fff;text-shadow:0 0 8px #fff,0 0 22px var(--pink),0 0 44px #ff0090}
+.score{font-family:"Yuji Syuku",serif;font-size:92px;line-height:1;margin-top:4px;color:var(--gold);text-shadow:0 3px 0 #6b4a10,0 0 26px rgba(233,196,106,.5)}
 .score small{font-size:30px}
-.stamp{margin-top:6px;font-family:"Dela Gothic One",sans-serif;font-size:22px;padding:6px 18px;border:3px solid currentColor;border-radius:10px;transform:rotate(-6deg) scale(2.2);opacity:0;transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .2s;text-shadow:0 0 10px currentColor}
+.stamp{margin-top:6px;font-family:"Yuji Syuku",serif;font-size:24px;padding:4px 16px;border:3px solid var(--shu);color:var(--shu);border-radius:8px;background:rgba(251,245,230,.92);transform:rotate(-6deg) scale(2.2);opacity:0;transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .2s}
 .stamp.on{transform:rotate(-6deg) scale(1);opacity:1}
 .rtitle{margin-top:12px;font-size:18px;font-weight:900;text-align:center}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%;margin-top:16px}
-.mc{border-radius:12px;padding:8px 4px 10px;text-align:center;border:2px solid var(--tc);background:rgba(0,0,0,.35);box-shadow:0 0 12px var(--tg)}
-.mc .c{font-size:11px}
-.mc .s{font-family:"Dela Gothic One",sans-serif;font-size:11px;letter-spacing:.1em;opacity:.8}
-.mc b{display:block;font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:24px;color:var(--tc)}
-.mc.t4{border-color:transparent;background:linear-gradient(#1e0630,#1e0630) padding-box,conic-gradient(#ff5d7a,#ffbe4d,#fff35c,#62ff9a,#4dd2ff,#9a7bff,#ff5d7a) border-box}
-.mc.t4 b{background:linear-gradient(90deg,#ff7d93,#ffd36b,#7dffae,#7ddcff,#b29bff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.list{width:100%;margin-top:16px;display:flex;flex-direction:column;gap:8px}
+.row{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.05);border:1px solid var(--line);border-left:5px solid var(--tc);border-radius:12px;padding:8px 12px}
+.row svg{width:26px;height:26px;flex:none}
+.row .nm{width:58px;font-weight:900;font-size:14px;flex:none}
+.row .tr{font-family:"Yuji Syuku",serif;font-size:24px;color:var(--tc);width:70px;flex:none;text-align:center}
+.row.t4 .tr{background:linear-gradient(90deg,#ff8a9a,#ffd27a,#8dffb8,#8ddcff,#b9a0ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.row .ms{font-size:12px;line-height:1.5;color:#e6e0f5}
 .lucky{width:100%;margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.lucky div{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+.lucky div{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
 .lucky small{display:block;font-size:11px;color:var(--sub)}
 .lucky b{font-size:15px}
 .lucky .sw{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px;border:1px solid rgba(255,255,255,.5)}
-.adv{width:100%;margin-top:10px;background:rgba(255,210,77,.09);border:1px solid rgba(255,210,77,.35);border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.7}
+.adv{width:100%;margin-top:10px;background:rgba(233,196,106,.1);border:1px solid rgba(233,196,106,.4);border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.7}
 .adv b{color:var(--gold)}
 .share{display:flex;gap:10px;width:100%;margin-top:14px}
 .share a,.share button{flex:1;text-align:center;padding:13px 8px;border-radius:12px;font-weight:900;font-size:15px;text-decoration:none;color:inherit}
 .share .x{background:#000;border:1px solid rgba(255,255,255,.35)}
 .share .cp{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.06)}
 .next{margin-top:18px;text-align:center;font-size:13px;color:var(--sub)}
-.next b{display:block;font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:30px;color:var(--ink);text-shadow:0 0 10px var(--cyan)}
+.next b{display:block;font-size:30px;font-weight:900;color:var(--ink);letter-spacing:.05em}
 .week{display:flex;gap:6px;margin-top:12px}
 .week div{width:40px;text-align:center;font-size:10px;color:var(--sub)}
-.week i{display:block;width:30px;height:30px;margin:0 auto 3px;border-radius:50%;border:1px dashed var(--line);font-style:normal;font-family:"Dela Gothic One",sans-serif;font-size:12px;line-height:28px;color:var(--ink)}
-.week i.has{border:2px solid var(--tc);box-shadow:0 0 8px var(--tc)}
+.week i{display:block;width:30px;height:30px;margin:0 auto 3px;border-radius:50%;border:1px dashed var(--line);font-style:normal;font-weight:900;font-size:12px;line-height:28px;color:var(--ink)}
+.week i.has{border:2px solid var(--tc)}
 .streak{margin-top:10px;font-size:14px;font-weight:700;text-align:center}
 .streak b{color:var(--gold);font-size:18px}
-.read{width:100%;margin-top:30px;font-size:13px;color:#e2d0ee;line-height:1.8}
+.read{width:100%;margin-top:30px;font-size:13px;color:#e2dcef;line-height:1.8}
 .read h2{font-size:16px;color:var(--ink);margin:18px 0 6px}
 .read dt{font-weight:700;color:var(--ink);margin-top:10px}
 .read dd{margin:2px 0 0}
-.read table{border-collapse:collapse;font-size:12px;margin-top:6px}
-.read td{border:1px solid var(--line);padding:3px 8px}
 footer{position:relative;z-index:1;text-align:center;font-size:12px;color:var(--sub);padding:10px 16px 34px}
 footer a{color:var(--sub)}
 .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:rgba(0,0,0,.85);padding:8px 16px;border-radius:999px;font-size:13px;z-index:60;opacity:0;transition:.3s;pointer-events:none}
 .toast.on{opacity:1}
-.shake{animation:shk .08s linear 6}
-@keyframes shk{25%{translate:-5px 2px}50%{translate:4px -3px}75%{translate:-3px 3px}}
-/* レア度の色 */
-.t0{--tc:#9fb0cc;--tg:rgba(150,170,210,.35)}
-.t1{--tc:#62c6ff;--tg:rgba(80,170,255,.5)}
-.t2{--tc:#58ff9e;--tg:rgba(90,255,170,.45)}
-.t3{--tc:#ffd24d;--tg:rgba(255,200,60,.8)}
-.t4{--tc:#ffffff;--tg:rgba(255,140,230,.9)}
-/* 図柄の色 */
-.s0{color:#ff8fb0}.s1{color:#ffb3d9}.s2{color:#e8f4ff}.s3{color:#7dffb0}.s4{color:#5ee7ff}.s5{color:#ffd24d}
-.s6{color:#ff2a4b;text-shadow:0 0 10px #ff2a4b,0 2px 0 #fff}
-@media (prefers-reduced-motion:reduce){h1,.boost,.lamps i,.push.on,.h5 i{animation:none}}
+.shake{animation:shk .08s linear 6!important}
+@keyframes shk{25%{translate:-4px 2px}50%{translate:3px -2px}75%{translate:-2px 2px}}
+.t0{--tc:#a3a8c2;--tg:rgba(160,170,200,.3)}
+.t1{--tc:#7cc4ff;--tg:rgba(110,180,255,.45)}
+.t2{--tc:#6dffb0;--tg:rgba(100,255,170,.4)}
+.t3{--tc:#ffd76a;--tg:rgba(255,210,90,.75)}
+.t4{--tc:#ffffff;--tg:rgba(255,160,230,.85)}
+@media (prefers-reduced-motion:reduce){.boost,.pray,.frame,.cover span{animation:none!important}}
 </style>
-<!--FAQ--><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "1日に何回回せますか？", "acceptedAnswer": {"@type": "Answer", "text": "1日1回です。日付が変わる0時に、新しい運勢を回せるようになります。途中でページを閉じても、続きから回せます。"}}, {"@type": "Question", "name": "それぞれの運勢が出る確率は？", "acceptedAnswer": {"@type": "Answer", "text": "通常は、超大吉 約4%・大吉 約22%・中吉 約34%・小吉 約32%・凶 約8%です。毎日続けると、3日目から超大吉が少しずつ出やすくなります（最大で通常の2倍ほど）。"}}, {"@type": "Question", "name": "本物のパチンコと関係はありますか？", "acceptedAnswer": {"@type": "Answer", "text": "ありません。お金もメダルも使わない、無料の占い遊びです。演出の雰囲気だけを楽しんでください。"}}, {"@type": "Question", "name": "結果は当たりますか？", "acceptedAnswer": {"@type": "Answer", "text": "一日をちょっと楽しく始めるための遊びです。結果は気分を上げるヒントとして楽しみ、大事な決めごとには使わないでください。"}}, {"@type": "Question", "name": "データはどこに保存されますか？", "acceptedAnswer": {"@type": "Answer", "text": "その日の結果と連続日数は、この端末のブラウザの中にだけ保存します。サーバーには送りません。"}}]}</script><!--/FAQ-->
+<!--FAQ--><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "1日に何回占えますか？", "acceptedAnswer": {"@type": "Answer", "text": "1日1回です。日付が変わる0時に、新しい運勢を占えるようになります。途中でページを閉じても、続きから占えます。"}}, {"@type": "Question", "name": "6つの運はそれぞれ何のこと？", "acceptedAnswer": {"@type": "Answer", "text": "総合運は一日全体の流れ、仕事運は仕事・勉強・段取り、金運はお金・買い物、恋愛運は恋人や好きな人との関係、健康運は体調・睡眠、対人運は家族・友人・職場の人との関係です。"}}, {"@type": "Question", "name": "それぞれの運勢が出る確率は？", "acceptedAnswer": {"@type": "Answer", "text": "通常は、超大吉 約4%・大吉 約22%・中吉 約34%・小吉 約32%・凶 約8%です。毎日続けると、3日目から超大吉が少しずつ出やすくなります（最大で通常の2倍ほど）。"}}, {"@type": "Question", "name": "結果は当たりますか？", "acceptedAnswer": {"@type": "Answer", "text": "一日をちょっと楽しく始めるための遊びです。結果は気分を上げるヒントとして楽しみ、大事な決めごとには使わないでください。"}}, {"@type": "Question", "name": "データはどこに保存されますか？", "acceptedAnswer": {"@type": "Answer", "text": "その日の結果と連続日数は、この端末のブラウザの中にだけ保存します。サーバーには送りません。"}}]}</script><!--/FAQ-->
 </head>
 <body>
+<canvas id="stars"></canvas>
 <div id="flash"></div>
 <canvas id="fx"></canvas>
+<div class="cut" id="cut"></div>
 
 <!-- タイトル -->
 <section class="screen" id="sTitle">
   <div class="top"><span id="today"></span><button class="snd" type="button">🔊 音あり</button></div>
-  <h1>開運リーチ</h1>
-  <div class="sub">KAIUN REACH</div>
-  <div class="machine" id="demoM">
-    <div class="lamps"></div>
-    <div class="mtitle">TODAY'S FORTUNE</div>
-    <div class="lcd"><div class="payline"></div><div class="reels" id="demoReels"></div></div>
-  </div>
-  <p class="lead">6つの運をリールで回す。<br><em>七・七・七</em>がそろったら超大吉。</p>
-  <div class="legend">保留の色＝期待度：
-    <span class="hold"><i style="width:12px;height:12px"></i>白</span>
-    <span class="hold h1"><i style="width:12px;height:12px"></i>青</span>
-    <span class="hold h2"><i style="width:12px;height:12px"></i>緑</span>
-    <span class="hold h3"><i style="width:12px;height:12px"></i>赤</span>
-    <span class="hold h4"><i style="width:12px;height:12px"></i>金</span>
-    <span class="hold h5"><i style="width:12px;height:12px"></i>虹</span>
-  </div>
+  <svg class="torii" viewBox="0 0 120 70" aria-hidden="true"><path d="M4 10q56-10 112 0l-3 8q-53-8-106 0z" fill="#d9482b"/><rect x="14" y="22" width="92" height="7" rx="2" fill="#d9482b"/><rect x="26" y="16" width="8" height="54" fill="#d9482b"/><rect x="86" y="16" width="8" height="54" fill="#d9482b"/><rect x="56" y="18" width="8" height="12" fill="#b23820"/></svg>
+  <h1>開運ルーレット</h1>
+  <div class="sub">今日の運勢を、6つの運で</div>
+  <p class="lead">ルーレットが止まった文字が、そのまま今日の運勢。<br><em>大吉</em>で止まるか、最後までドキドキ。</p>
+  <div class="six" id="six"></div>
   <div class="boost" id="boost" hidden></div>
   <div class="btns">
-    <button class="big" id="start" type="button">じっくり回す<small>リーチや激アツの演出つき</small></button>
-    <button class="big alt" id="quick" type="button">一気に回す ≫<small>6つまとめて結果だけ</small></button>
+    <button class="big" id="start" type="button">ひとつずつ占う<small>6つの運を順番にルーレットで</small></button>
+    <button class="big alt" id="quick" type="button">一気に占う ≫<small>6つまとめて結果だけ見る</small></button>
   </div>
-  <p class="note">回せるのは1日1回。0時に新しい運勢になります。</p>
+  <p class="note">占えるのは1日1回。0時に新しい運勢になります。</p>
 </section>
 
-<!-- 回す -->
+<!-- 占う -->
 <section class="screen" id="sDraw">
-  <div class="top"><span id="cnt">1 / 6</span><button class="snd" type="button">🔊 音あり</button></div>
-  <div class="machine" id="M">
-    <div class="lamps"></div>
-    <div class="mtitle">KAIUN REACH</div>
-    <div class="lcd" id="lcd">
-      <div class="catbar" id="catbar"></div>
-      <div class="payline"></div>
-      <div class="reels" id="reels"></div>
-      <div class="giji" id="giji"></div>
-      <div class="ov"><div class="reachtx" id="reachtx">リーチ！</div></div>
-      <div class="cut" id="cut"></div>
-      <div class="result" id="res"></div>
-      <button class="push" id="push" type="button">PUSH</button>
-    </div>
-    <div class="holds" id="holds"></div>
+  <div class="top"><span>今日の運勢</span><button class="snd" type="button">🔊 音あり</button></div>
+  <div class="prog" id="prog"></div>
+  <div class="cathead" id="cathead"></div>
+  <div class="frame" id="frame">
+    <div class="drum" id="drum"><div class="strip" id="strip"></div><div class="window"></div><div class="cover" id="tapmsg"><b>？</b><span id="taptxt">タップで回す</span></div></div>
   </div>
-  <div class="ctrl">
-    <button id="skip" type="button">SKIP ≫</button>
-    <button id="all" type="button">残りを一気に ≫≫</button>
-  </div>
-  <div class="msg dim" id="msg">台をタップすると回ります</div>
+  <div class="omen" id="omen"></div>
+  <button class="pray" id="pray" type="button" hidden><b>🙏</b>祈る</button>
+  <div class="card" id="card"></div>
   <div class="ctrl" id="after" hidden>
-    <button id="reroll" type="button">お守りで再抽選</button>
-    <button class="go" id="ok" type="button">次へ</button>
+    <button id="reroll" type="button">お守りでやり直す</button>
+    <button class="go" id="ok" type="button">次の運へ</button>
+  </div>
+  <div class="ctrl skips">
+    <button id="skip" type="button" disabled>この回をとばす ≫</button>
+    <button id="all" type="button">残りを一気に ≫≫</button>
   </div>
 </section>
 
@@ -260,7 +222,7 @@ footer a{color:var(--sub)}
   <div class="score" id="score">0<small>%</small></div>
   <div class="stamp" id="stamp"></div>
   <div class="rtitle" id="rtitle"></div>
-  <div class="grid" id="grid"></div>
+  <div class="list" id="list"></div>
   <div class="lucky" id="lucky"></div>
   <div class="adv" id="adv"></div>
   <div class="share">
@@ -272,23 +234,17 @@ footer a{color:var(--sub)}
   <div class="week" id="week"></div>
 
   <section class="read">
-    <h2>開運リーチの遊び方</h2>
-    <p>総合運・仕事運・金運・恋愛運・健康運・対人運の6つを、パチンコ台のようなリールで1つずつ回します。台の下の「保留玉」の色が期待度で、白→青→緑→赤→金→虹の順に良い結果が出やすくなります（ガセもあります）。</p>
-    <table>
-      <tr><td>リーチなし</td><td>凶・小吉</td></tr>
-      <tr><td>リーチはずれ</td><td>中吉（小吉のことも）</td></tr>
-      <tr><td>図柄がそろう</td><td>大吉</td></tr>
-      <tr><td>七・七・七</td><td>超大吉</td></tr>
-    </table>
-    <p>「激アツ」のカットインや PUSH ボタンが出たらチャンス。「一気に回す」や「SKIP」を使えば、演出を飛ばして結果だけを見られます。気に入らない結果は、1日1回だけ「お守り」で再抽選できます（前より悪くなることもあります）。</p>
+    <h2>開運ルーレットの遊び方</h2>
+    <p>今日の運勢を、総合運・仕事運・金運・恋愛運・健康運・対人運の6つに分けて占います。ルーレットに「凶・小吉・中吉・大吉・超大吉」の文字が並んでいて、赤い枠で止まった文字がその運の結果です。</p>
+    <p>回す前に枠が金色や虹色に光ったら、良い結果のきざし。「大吉の予感…！」が出たり「祈る」ボタンが出たりしたらチャンスです。「一気に占う」「残りを一気に」を使えば、ルーレットを待たずに結果だけを見られます。気に入らない結果は、1日1回だけ「お守り」でやり直せます（前より悪くなることもあります）。</p>
     <h2>よくある質問</h2>
     <dl class="faq">
-      <dt>1日に何回回せますか？</dt>
-      <dd>1日1回です。日付が変わる0時に、新しい運勢を回せるようになります。途中でページを閉じても、続きから回せます。</dd>
+      <dt>1日に何回占えますか？</dt>
+      <dd>1日1回です。日付が変わる0時に、新しい運勢を占えるようになります。途中でページを閉じても、続きから占えます。</dd>
+      <dt>6つの運はそれぞれ何のこと？</dt>
+      <dd>総合運は一日全体の流れ、仕事運は仕事・勉強・段取り、金運はお金・買い物、恋愛運は恋人や好きな人との関係、健康運は体調・睡眠、対人運は家族・友人・職場の人との関係です。</dd>
       <dt>それぞれの運勢が出る確率は？</dt>
       <dd>通常は、超大吉 約4%・大吉 約22%・中吉 約34%・小吉 約32%・凶 約8%です。毎日続けると、3日目から超大吉が少しずつ出やすくなります（最大で通常の2倍ほど）。</dd>
-      <dt>本物のパチンコと関係はありますか？</dt>
-      <dd>ありません。お金もメダルも使わない、無料の占い遊びです。演出の雰囲気だけを楽しんでください。</dd>
       <dt>結果は当たりますか？</dt>
       <dd>一日をちょっと楽しく始めるための遊びです。結果は気分を上げるヒントとして楽しみ、大事な決めごとには使わないでください。</dd>
       <dt>データはどこに保存されますか？</dt>
@@ -308,19 +264,33 @@ const ymd = d => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.get
 const WD = "日月火水木金土";
 const rnd = Math.random;
 const pick = a => a[Math.floor(rnd() * a.length)];
+const sleep = ms => new Promise(r => setTimeout(r, ms));
 
+const IC = {
+  sou: '<svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z" fill="#ffd76a"/></svg>',
+  shigoto: '<svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2" fill="#7cc4ff"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" stroke="#7cc4ff" stroke-width="2" fill="none"/><rect x="3" y="11" width="18" height="2" fill="#2a5a92"/></svg>',
+  kin: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#e9c46a"/><circle cx="12" cy="12" r="6.5" fill="none" stroke="#8a5a10" stroke-width="1.5"/><text x="12" y="16" text-anchor="middle" font-size="9" font-weight="900" fill="#8a5a10">¥</text></svg>',
+  ren: '<svg viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" fill="#ff8fb0"/></svg>',
+  ken: '<svg viewBox="0 0 24 24"><path d="M5 19c0-8 6-14 15-14-1 9-6 15-14 15" fill="#6dffb0"/><path d="M5 19L14 10" stroke="#1d6b52" stroke-width="1.6"/></svg>',
+  hito: '<svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3.2" fill="#c3a6ff"/><circle cx="16.5" cy="9" r="2.8" fill="#9f86ff"/><path d="M2 20c0-4 3-6.5 6-6.5s6 2.5 6 6.5z" fill="#c3a6ff"/><path d="M12.5 20c.3-3.4 2-5.5 4-5.5s4.5 2 4.5 5.5z" fill="#9f86ff"/></svg>'
+};
 const CATS = [
-  { k: "sou", n: "総合運" }, { k: "shigoto", n: "仕事運" }, { k: "kin", n: "金運" },
-  { k: "ren", n: "恋愛運" }, { k: "ken", n: "健康運" }, { k: "hito", n: "対人運" }
+  { k: "sou", n: "総合運", d: "一日全体の流れ" },
+  { k: "shigoto", n: "仕事運", d: "仕事・勉強・段取り" },
+  { k: "kin", n: "金運", d: "お金・買い物" },
+  { k: "ren", n: "恋愛運", d: "恋人・好きな人との関係" },
+  { k: "ken", n: "健康運", d: "体調・睡眠・元気" },
+  { k: "hito", n: "対人運", d: "家族・友人・職場の人" }
 ];
 const TIERS = [
-  { n: "凶", p: 8, s: 22, l: "ハズレ" },
-  { n: "小吉", p: 32, s: 48, l: "ちょいアタリ" },
-  { n: "中吉", p: 34, s: 66, l: "アタリ" },
-  { n: "大吉", p: 22, s: 86, l: "大当たり" },
-  { n: "超大吉", p: 4, s: 100, l: "超・大当たり" }
+  { n: "凶", p: 8, s: 22, st: 1 },
+  { n: "小吉", p: 32, s: 48, st: 2 },
+  { n: "中吉", p: 34, s: 66, st: 3 },
+  { n: "大吉", p: 22, s: 86, st: 4 },
+  { n: "超大吉", p: 4, s: 100, st: 5 }
 ];
-const SYMS = ["福", "桜", "鶴", "亀", "宝", "富", "七"]; // 6 = 七（超大吉）
+// ルーレットの並び（1周12コマ）。数字は TIERS の番号
+const WHEEL = [1, 2, 3, 1, 0, 2, 4, 1, 2, 3, 2, 1];
 const MSG = {
   sou: [
     [["小さなつまずきがあっても、それで厄落とし完了。午後からは流れが戻ります。", "いつもより5分早く家を出る"], ["焦るほど空回りしやすい日。ひとつずつ片付ければ大丈夫。", "やることを3つだけ紙に書く"]],
@@ -370,11 +340,11 @@ const COLORS = [["ゴールド", "#ffcf4a"], ["スカイブルー", "#6fc3ff"], 
 const TIMES = ["7時〜9時", "9時〜11時", "11時〜13時", "13時〜15時", "15時〜17時", "17時〜19時", "19時〜21時", "21時〜23時"];
 const PLACES = ["コンビニ", "駅のホーム", "公園", "本屋", "カフェ", "キッチン", "ベランダ", "スーパー", "会社のデスク", "電車の中", "玄関", "お風呂"];
 const RANKS = [
-  { min: 92, r: "SS", t: "神回転デー！ 今日のあなたは無敵です", c: "#ff8fd8" },
-  { min: 80, r: "S", t: "確変突入！ 攻めるほど運が開く日", c: "#ffd24d" },
-  { min: 65, r: "A", t: "いい流れの日。チャンスは逃さずに", c: "#58ff9e" },
-  { min: 48, r: "B", t: "ふつうが一番。穏やかに過ごせる日", c: "#62c6ff" },
-  { min: 0, r: "C", t: "充電の日。明日の大当たりへの貯玉中", c: "#9fb0cc" }
+  { min: 92, r: "天運", t: "最高の一日！ 今日のあなたは無敵です", c: "#ff9de0" },
+  { min: 80, r: "大吉日", t: "追い風いっぱい。攻めるほど運が開く日", c: "#ffd76a" },
+  { min: 65, r: "吉日", t: "いい流れの日。チャンスは逃さずに", c: "#6dffb0" },
+  { min: 48, r: "平穏", t: "ふつうが一番。穏やかに過ごせる日", c: "#7cc4ff" },
+  { min: 0, r: "充電", t: "充電の日。明日の大吉に向けて力をためよう", c: "#a3a8c2" }
 ];
 
 // ---- 保存 ----
@@ -390,18 +360,12 @@ function drawTier() {
   for (let i = 0; i < w.length; i++) if ((r -= w[i]) < 0) return i;
   return 2;
 }
-// 保留の色（0白 1青 2緑 3赤 4金 5虹）。ガセもまぜる
-function holdFor(t) {
-  const W = [
-    [[0, 92], [1, 8]],
-    [[0, 70], [1, 25], [2, 5]],
-    [[0, 30], [1, 35], [2, 27], [3, 8]],
-    [[1, 10], [2, 25], [3, 42], [4, 23]],
-    [[2, 5], [3, 25], [4, 40], [5, 30]]
-  ][t];
+// 枠の光り方（0なし 1青 2緑 3赤 4金 5虹）。光っても外れることがある
+function glowFor(t) {
+  const W = [[[0, 92], [1, 8]], [[0, 72], [1, 24], [2, 4]], [[0, 35], [1, 33], [2, 26], [3, 6]], [[1, 8], [2, 25], [3, 40], [4, 27]], [[2, 5], [3, 20], [4, 40], [5, 35]]][t];
   let r = rnd() * 100; for (const [c, p] of W) if ((r -= p) < 0) return c; return 0;
 }
-function newPull() { const t = drawTier(); return { t, m: Math.floor(rnd() * 2), h: holdFor(t) }; }
+function newPull() { const t = drawTier(); return { t, m: Math.floor(rnd() * 2), h: glowFor(t) }; }
 function day() {
   const k = todayKey();
   if (!D.days[k]) D.days[k] = { plan: Array.from({ length: 6 }, newPull), cards: [], omamori: 1, done: 0 };
@@ -411,7 +375,7 @@ function day() {
 // ---- 音 ----
 let AC = null;
 function ac() { if (!AC) try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} if (AC && AC.state === "suspended") AC.resume(); return AC; }
-function tone(f, t0, dur, type = "sine", vol = .14, f2) {
+function tone(f, t0, dur, type = "sine", vol = .13, f2) {
   if (!D.snd) return; const a = ac(); if (!a) return;
   const o = a.createOscillator(), g = a.createGain(), t = a.currentTime + t0;
   o.type = type; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + dur);
@@ -419,21 +383,20 @@ function tone(f, t0, dur, type = "sine", vol = .14, f2) {
   o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + dur + .05);
 }
 const S = {
-  start: () => { tone(330, 0, .25, "square", .05, 990); },
-  stop: () => { tone(160, 0, .08, "square", .08); tone(90, 0, .1, "sine", .2); },
-  tick: () => tone(1400, 0, .03, "square", .025),
-  reach: () => { [880, 1175, 880, 1175, 1568].forEach((f, i) => tone(f, i * .09, .12, "square", .06)); },
-  kyuin: () => { tone(200, 0, .6, "sawtooth", .07, 2400); tone(400, .05, .6, "square", .04, 3200); },
-  cut: () => { tone(110, 0, .5, "sawtooth", .12, 55); tone(1760, 0, .3, "square", .05); },
-  giji: n => { for (let i = 0; i < n; i++) tone(660 + i * 220, i * .06, .15, "triangle", .1); },
-  hold: () => { tone(1568, 0, .12, "triangle", .1); tone(2093, .08, .2, "triangle", .1); },
-  push: () => { tone(80, 0, .6, "sawtooth", .15, 40); tone(1200, 0, .6, "square", .05, 3000); },
+  bell: () => { tone(1318, 0, 1.2, "sine", .1); tone(1976, 0, .9, "sine", .05); },
+  click: () => tone(1800, 0, .025, "triangle", .05),
+  stop: () => { tone(220, 0, .12, "triangle", .14); tone(440, 0, .2, "sine", .06); },
+  omen: () => { tone(880, 0, .5, "sine", .08); tone(1318, .12, .7, "sine", .08); },
+  cut: () => { tone(98, 0, .6, "sawtooth", .08, 196); tone(1568, .05, .8, "sine", .06); },
+  pray: () => { tone(523, 0, 1.4, "sine", .1); tone(784, 0, 1.4, "sine", .08); tone(1046, 0, 1.4, "sine", .05); },
+  revive: () => { [784, 988, 1175, 1568].forEach((f, i) => tone(f, i * .06, .25, "triangle", .1)); },
   win: t => {
     const sc = [523, 659, 784, 1047, 1319, 1568, 2093];
-    if (t === 0) { tone(300, 0, .3, "sawtooth", .05, 150); return; }
-    const n = [0, 2, 3, 6, 7][t];
-    for (let i = 0; i < n; i++) tone(sc[i], i * .07, .4, t >= 3 ? "square" : "triangle", t >= 3 ? .06 : .1);
-    if (t >= 3) for (let r = 0; r < (t === 4 ? 3 : 1); r++) [1047, 1319, 1568, 2093].forEach((f, i) => tone(f, .6 + r * .45 + i * .08, .3, "square", .05));
+    if (t === 0) { tone(330, 0, .4, "triangle", .08, 220); return; }
+    const n = [0, 2, 3, 5, 7][t];
+    for (let i = 0; i < n; i++) tone(sc[i], i * .08, .5, "triangle", .1);
+    if (t >= 3) S.bell();
+    if (t === 4) for (let i = 0; i < 10; i++) tone(2093 + rnd() * 1500, .5 + i * .06, .3, "sine", .04);
   },
   btn: () => { tone(988, 0, .08); tone(1319, .06, .12); }
 };
@@ -441,7 +404,10 @@ function setSnd() { document.querySelectorAll(".snd").forEach(b => b.textContent
 document.querySelectorAll(".snd").forEach(b => b.onclick = () => { D.snd = D.snd ? 0 : 1; save(); setSnd(); if (D.snd) tone(880, 0, .12); });
 const buzz = p => { try { navigator.vibrate && navigator.vibrate(p); } catch (e) {} };
 
-// ---- 紙吹雪・フラッシュ ----
+// ---- 星・紙吹雪 ----
+const SC = $("stars"), sx = SC.getContext("2d"); let starList = [];
+function sizeStars() { SC.width = innerWidth; SC.height = innerHeight; starList = Array.from({ length: 70 }, () => ({ x: rnd() * SC.width, y: rnd() * SC.height * .7, r: rnd() * 1.3 + .2, p: rnd() * 6 })); }
+function drawStars(t) { sx.clearRect(0, 0, SC.width, SC.height); for (const s of starList) { sx.globalAlpha = .3 + .3 * Math.sin(t / 900 + s.p); sx.fillStyle = "#fff"; sx.beginPath(); sx.arc(s.x, s.y, s.r, 0, 7); sx.fill(); } requestAnimationFrame(drawStars); }
 const FX = $("fx"), fx = FX.getContext("2d"); let parts = [], fxOn = false;
 function sizeFx() { FX.width = innerWidth * devicePixelRatio; FX.height = innerHeight * devicePixelRatio; }
 function burst(x, y, n, colors, power = 1) {
@@ -463,214 +429,183 @@ function stepFx() {
   if (parts.length) requestAnimationFrame(stepFx); else { fxOn = false; fx.clearRect(0, 0, FX.width, FX.height); }
 }
 function flash(kind) { const f = $("flash"); f.className = ""; void f.offsetWidth; f.className = kind; }
-addEventListener("resize", sizeFx); sizeFx();
-function lamps(m) {
-  const L = m.querySelector(".lamps"), w = m.offsetWidth - 8, h = m.offsetHeight - 8, pts = [], gap = 22;
-  for (let x = 14; x < w - 10; x += gap) { pts.push([x, 2]); pts.push([x, h - 10]); }
-  for (let y = 24; y < h - 20; y += gap) { pts.push([2, y]); pts.push([w - 10, y]); }
-  L.innerHTML = pts.map(([x, y], i) => `<i style="left:${x}px;top:${y}px;animation-delay:${(i % 2) * .45}s"></i>`).join("");
-}
+addEventListener("resize", () => { sizeStars(); sizeFx(); });
+sizeStars(); sizeFx(); requestAnimationFrame(drawStars);
 
-// ---- リール ----
-const H = 60, N = SYMS.length; // 1コマ 60px・7図柄
-function makeReels(box) {
-  let html = "";
-  for (let r = 0; r < 3; r++) {
-    let s = "";
-    for (let k = 0; k < 4; k++) SYMS.forEach((y, i) => s += `<div class="sym s${i}">${y}</div>`);
-    html += `<div class="reel"><div class="strip"></div></div>`.replace('<div class="strip"></div>', `<div class="strip">${s}</div>`);
-  }
-  box.innerHTML = html;
-  return [...box.querySelectorAll(".reel")];
+// ---- ルーレット ----
+const CH = 72, L = WHEEL.length, LOOPS = 14;
+$("strip").innerHTML = Array.from({ length: L * LOOPS }, (_, i) => { const t = WHEEL[i % L]; return `<div class="cell c${t}">${TIERS[t].n}</div>`; }).join("");
+let pos = 2; // いま赤い枠に入っているコマ（strip 上の番号）
+function setPos(p, ms, ease) {
+  const st = $("strip");
+  st.style.transition = ms ? `transform ${ms}ms ${ease || "cubic-bezier(.12,.75,.2,1)"}` : "none";
+  st.style.transform = `translateY(${-(p - 1) * CH}px)`;
+  if (!ms) void st.offsetHeight; // すぐ次の動きを始められるように確定させる
+  pos = p;
 }
-// 図柄 i を真ん中の段に止める（ストリップは 7図柄×4 周。2周目を使う）
-function stopAt(reel, i, instant) {
-  const st = reel.querySelector(".strip");
-  reel.classList.remove("spin", "slow", "slower");
-  const y = -((N + i - 1) * H);
-  st.style.transition = instant ? "none" : "transform .32s cubic-bezier(.2,1.6,.4,1)";
-  st.style.transform = `translateY(${y}px)`;
-  reel.dataset.sym = i;
+// 結果 t のコマのうち、いまより minAhead コマ以上先にある位置
+function targetFor(t, minAhead) {
+  for (let p = pos + minAhead; p < L * LOOPS - 2; p++) if (WHEEL[p % L] === t) return p;
+  return null;
 }
-function spinR(reel, mode = "spin") { const st = reel.querySelector(".strip"); st.style.transition = "none"; st.style.transform = ""; reel.classList.remove("spin", "slow", "slower", "hit"); reel.classList.add(mode); }
-// 結果に合わせた出目 [左, 中, 右] とリーチかどうか
-function outcome(t) {
-  const a = Math.floor(rnd() * 6);
-  if (t === 4) return { s: [6, 6, 6], reach: true };
-  if (t === 3) return { s: [a, a, a], reach: true };
-  if (t === 2 || (t === 1 && rnd() < .2)) { const m = (a + (rnd() < .5 ? 1 : N - 1)) % N; return { s: [a, m, a], reach: true }; }
-  let b; do { b = Math.floor(rnd() * N); } while (b === a);
-  return { s: [a, Math.floor(rnd() * N), b], reach: false };
+// 回し始める前に、ストリップの先頭近くに戻しておく（見た目は同じコマ）
+function rewind() { setPos((pos % L) + L, 0); }
+// 減速中、コマが枠を通るたびにカチッ
+let tickRaf = null;
+function ticker(on) {
+  cancelAnimationFrame(tickRaf); if (!on) return;
+  let last = -1;
+  const f = () => { const m = new DOMMatrix(getComputedStyle($("strip")).transform); const c = Math.round(-m.m42 / CH); if (c !== last) { last = c; S.click(); } tickRaf = requestAnimationFrame(f); };
+  f();
 }
 
 // ---- 画面 ----
-function show(id) { document.querySelectorAll(".screen").forEach(s => s.classList.toggle("on", s.id === id)); scrollTo(0, 0); const m = document.querySelector(".screen.on .machine"); if (m) lamps(m); }
+function show(id) { document.querySelectorAll(".screen").forEach(s => s.classList.toggle("on", s.id === id)); scrollTo(0, 0); }
 const dateLabel = () => { const n = new Date(); return (n.getMonth() + 1) + "月" + n.getDate() + "日（" + WD[n.getDay()] + "）"; };
-let demoTimer = null;
 function titleScreen() {
   $("today").textContent = dateLabel();
+  $("six").innerHTML = CATS.map(c => `<div>${IC[c.k]}<span><b>${c.n}</b><small>${c.d}</small></span></div>`).join("");
   const b = boostPct();
   $("boost").hidden = !b;
-  if (b) $("boost").textContent = `🔥 ${prevStreak() + 1}日連続ボーナス！ 七七七の確率UP中`;
+  if (b) $("boost").textContent = `🔥 ${prevStreak() + 1}日連続ボーナス！ 超大吉が出やすくなっています`;
   const d = D.days[todayKey()];
-  $("start").firstChild.textContent = d && d.cards.length ? "続きを回す" : "じっくり回す";
+  $("start").firstChild.textContent = d && d.cards.length ? "続きから占う" : "ひとつずつ占う";
   show("sTitle");
-  // デモ回転
-  const rs = makeReels($("demoReels"));
-  clearInterval(demoTimer);
-  const demo = () => { rs.forEach(r => spinR(r)); rs.forEach((r, i) => setTimeout(() => stopAt(r, Math.floor(rnd() * N)), 700 + i * 350)); };
-  demo(); demoTimer = setInterval(demo, 3200);
 }
-$("start").onclick = () => { ac(); S.btn(); clearInterval(demoTimer); startDraw(false); };
-$("quick").onclick = () => { ac(); S.btn(); clearInterval(demoTimer); startDraw(true); };
+$("start").onclick = () => { ac(); S.btn(); startDraw(false); };
+$("quick").onclick = () => { ac(); S.btn(); startDraw(true); };
 
-// ---- 回す ----
-let cur = 0, reels = [], busy = false, skipNow = false, allNow = false, autoRun = false, wake = null;
+// ---- 占う ----
+let cur = 0, busy = false, skipNow = false, allNow = false, autoRun = false, wake = null, prayDone = null;
 const wait = ms => new Promise(r => { if (skipNow) return r(); const id = setTimeout(r, ms); wake = () => { clearTimeout(id); r(); }; });
 function startDraw(quick) {
   const d = day(); save();
   cur = d.cards.length;
   if (cur >= 6) { finish(); return; }
-  show("sDraw");
-  reels = makeReels($("reels"));
-  reels.forEach(r => stopAt(r, Math.floor(rnd() * N), true));
-  paintHolds(); setupTurn();
-  if (quick) { allNow = true; runAll(); }
+  show("sDraw"); setPos(2 + L, 0); setupTurn();
+  if (quick) runAll();
 }
-function paintHolds(changed) {
+function paintProg() {
   const d = day();
-  $("holds").innerHTML = CATS.map((c, i) => {
-    const used = i < d.cards.length, p = d.plan[i];
-    return `<div class="hold${used ? " used" : ""}${i === cur ? " cur" : ""}${p.h ? " h" + p.h : ""}${changed === i ? " chg" : ""}"><i></i>${c.n.replace("運", "")}</div>`;
+  $("prog").innerHTML = CATS.map((c, i) => {
+    const r = d.cards[i];
+    return `<div class="pg${r ? " done t" + r.t : ""}${i === cur ? " cur" : ""}"><i data-t="${r ? TIERS[r.t].n : ""}">${IC[c.k]}</i>${c.n.replace("運", "")}</div>`;
   }).join("");
-  $("cnt").textContent = Math.min(cur + 1, 6) + " / 6";
 }
 function setupTurn() {
-  $("catbar").innerHTML = `${CATS[cur].n}<small>${cur + 1} / 6</small>`;
-  $("res").className = "result"; $("res").innerHTML = "";
-  $("lcd").className = "lcd"; $("M").className = "machine";
-  $("after").hidden = true; $("msg").className = "msg dim"; $("msg").textContent = "台をタップすると回ります";
+  const c = CATS[cur], d = day(), p = d.plan[cur];
+  paintProg();
+  $("cathead").innerHTML = `<div class="ic">${IC[c.k]}</div><h2>${c.n}</h2><p>${c.d}</p>`;
+  $("frame").className = "frame" + (p.h && !allNow ? " glow-" + p.h : "");
+  $("omen").textContent = allNow ? "" : ["", "うっすら青く光っている", "緑に光っている…", "赤く光っている…！", "金色に光っている…！！", "虹色に光っている…！？"][p.h];
+  $("omen").style.color = ["", "#7cc4ff", "#6dffb0", "#ff8a7a", "#ffd76a", "#ff9de0"][p.h];
+  $("card").className = "card"; $("card").innerHTML = "";
+  $("after").hidden = true; $("pray").hidden = true;
+  $("tapmsg").hidden = allNow;
   $("skip").disabled = true; $("all").disabled = false;
-  reels.forEach(r => r.classList.remove("hit"));
 }
-$("lcd").onclick = e => { if (e.target.closest(".push")) return; if (!busy && $("after").hidden) spinOne(); };
-$("skip").onclick = () => { if (busy) { skipNow = true; wake && wake(); pushResolve && pushResolve(); } };
+$("drum").onclick = () => { if (!busy && $("after").hidden && !allNow) spinOne(); };
+$("skip").onclick = () => { if (busy) { skipNow = true; wake && wake(); prayDone && prayDone(); } };
 $("all").onclick = () => {
-  allNow = true; skipNow = true; wake && wake(); pushResolve && pushResolve();
+  allNow = true; skipNow = true; wake && wake(); prayDone && prayDone();
   if (!busy) { if (!$("after").hidden) commit(); runAll(); }
 };
-let pushResolve = null;
-function waitPush(gold) {
-  const b = $("push"); b.className = "push on" + (gold ? " gold" : "");
+function cutin(cls, txt) { const c = $("cut"); c.className = "cut " + cls; c.textContent = txt; void c.offsetWidth; c.className = "cut " + cls + " on"; }
+function waitPray() {
+  const b = $("pray"); b.hidden = false;
   return new Promise(r => {
-    if (skipNow || allNow) { b.className = "push"; return r(); }
-    const done = () => { b.className = "push"; pushResolve = null; clearTimeout(to); r(); };
-    pushResolve = done; b.onclick = e => { e.stopPropagation(); S.push(); buzz([80, 40, 120]); flash("white"); done(); };
-    const to = setTimeout(done, 5000);
+    if (skipNow) { b.hidden = true; return r(); }
+    const done = () => { b.hidden = true; prayDone = null; clearTimeout(to); r(); };
+    prayDone = done; b.onclick = () => { S.pray(); buzz([60, 40, 100]); flash("white"); done(); };
+    const to = setTimeout(done, 6000);
   });
 }
-function callout(el, cls, html) { el.innerHTML = html; el.className = cls; void el.offsetWidth; el.className = cls + " on"; }
-async function spinOne(rerolled) {
+async function spinOne() {
   if (busy) return;
   busy = true; skipNow = false;
-  $("skip").disabled = false;
-  const d = day(), p = d.plan[cur], t = p.t, o = outcome(t), fast = allNow;
-  $("msg").className = "msg dim"; $("msg").textContent = fast ? "一気に回しています…" : "回転中…";
-  // 保留の色の予告
-  if (!fast && p.h >= 3) { S.hold(); buzz(30); }
-  // 回転開始
-  reels.forEach(r => spinR(r)); S.start();
-  if (!fast) {
-    // 疑似連（良い結果ほど続く）
-    const g = t === 4 ? 3 : t === 3 ? 2 + (rnd() < .5) : t === 2 && rnd() < .35 ? 2 : 1;
-    for (let k = 2; k <= g && !skipNow; k++) {
-      await wait(650);
-      reels.forEach(r => stopAt(r, Math.floor(rnd() * N)));
-      await wait(260);
-      callout($("giji"), "giji", "NEXT ×" + k); S.giji(k); $("M").classList.add("shake"); setTimeout(() => $("M").classList.remove("shake"), 500);
-      reels.forEach(r => spinR(r));
+  $("skip").disabled = false; $("tapmsg").hidden = true;
+  const d = day(), p = d.plan[cur], t = p.t, fast = allNow, c = CATS[cur];
+  rewind();
+  if (!fast && p.h >= 3) { S.omen(); buzz(30); }
+  // 予感の帯（大吉以上でよく出る。中吉でもたまに出る）
+  const cut = fast ? "" : t === 4 ? (rnd() < .5 ? "rainbow" : "gold") : t === 3 ? (rnd() < .6 ? (rnd() < .4 ? "gold" : "shu") : "") : t === 2 && rnd() < .15 ? "shu" : "";
+  // 「復活」：一つ手前で止まったと見せて、ひとつ進む（大吉以上の3割）
+  const revive = !fast && t >= 3 && rnd() < .3;
+  let tgt = targetFor(t, fast ? L : L * 4);
+  if (revive) while (WHEEL[(tgt - 1) % L] >= t) tgt = targetFor(t, tgt - pos + 1);
+  const first = revive ? tgt - 1 : tgt;
+  $("drum").classList.add("spin");
+  if (fast) { setPos(first, 480); await sleep(500); }
+  else {
+    ticker(true);
+    if (cut) {
+      setPos(pos + L * 2, 1400, "linear");
+      await wait(600);
+      cutin(cut, cut === "rainbow" ? "天運、到来…！" : cut === "gold" ? c.n + "に追い風…！" : "大吉の予感…！");
+      S.cut(); flash(cut === "rainbow" ? "rainbow" : "gold"); buzz([50, 30, 50]);
+      await wait(900);
     }
+    if (!skipNow && (t >= 3 ? rnd() < .55 : t === 2 && rnd() < .1)) { ticker(false); $("drum").classList.remove("spin"); await waitPray(); $("drum").classList.add("spin"); ticker(true); }
+    if (!skipNow) { setPos(first, t >= 3 ? 4200 : 3000); await wait(t >= 3 ? 4250 : 3050); }
+    ticker(false);
   }
-  await wait(fast ? 120 : 800);
-  stopAt(reels[0], o.s[0]); S.stop();
-  await wait(fast ? 80 : 450);
-  stopAt(reels[2], o.s[2]); S.stop();
-  if (o.reach && !skipNow && !fast) {
-    // リーチ
-    await wait(250);
-    $("lcd").className = "lcd dark"; S.reach(); buzz(40);
-    callout($("reachtx"), "reachtx", o.s[0] === 6 ? '<span style="color:#ffd24d">七リーチ！</span>' : "リーチ！");
-    reels[1].classList.remove("spin"); reels[1].classList.add("slow");
-    await wait(1000);
-    // カットイン（大吉以上はよく出る。中吉もたまにガセで出る）
-    const cutK = t === 4 ? (rnd() < .5 ? "rainbow" : "gold") : t === 3 ? (rnd() < .75 ? (rnd() < .3 ? "gold" : "red") : "") : t === 2 && rnd() < .18 ? "red" : "";
-    if (cutK && !skipNow) {
-      const txt = { red: "激アツ！！", gold: "超激アツ", rainbow: "虹・確定" }[cutK];
-      callout($("cut"), "cut " + cutK, txt); S.cut(); flash(cutK === "rainbow" ? "rainbow" : cutK === "gold" ? "gold" : "red"); buzz([60, 30, 60]);
-      $("M").classList.add("fever"); if (cutK !== "red") $("M").classList.add("gold");
-      if (cutK === "rainbow") $("lcd").className = "lcd rb";
-      await wait(1300);
-    }
-    // PUSH ボタン
-    const pushK = t >= 3 ? rnd() < .7 : t === 2 && rnd() < .12;
-    if (pushK && !skipNow) { $("msg").textContent = "PUSH を押せ！"; await waitPush(t === 4 || cutK === "gold"); S.kyuin(); await wait(400); }
-    // 真ん中が粘る
+  if (skipNow) setPos(tgt, 0);
+  $("drum").classList.remove("spin");
+  S.stop();
+  if (revive && !skipNow) {
+    await wait(900);
     if (!skipNow) {
-      reels[1].classList.remove("slow"); reels[1].classList.add("slower");
-      for (let i = 0; i < (t >= 3 ? 10 : 6) && !skipNow; i++) { S.tick(); await wait(140 + i * 25); }
+      $("omen").textContent = "……！？"; $("omen").style.color = "#ffd76a";
+      $("frame").classList.add("shake"); setTimeout(() => $("frame").classList.remove("shake"), 500);
+      await wait(450);
     }
-  } else if (!fast) await wait(350);
-  stopAt(reels[1], o.s[1]); S.stop();
-  if (o.reach && t >= 3) reels.forEach(r => r.classList.add("hit"));
-  await wait(fast ? 60 : 300);
-  showResult(t, fast);
+    if (!skipNow) {
+      setPos(tgt, 380, "cubic-bezier(.3,1.6,.5,1)"); S.revive(); buzz([40, 30, 80]);
+      await wait(420);
+      $("omen").textContent = "復活！";
+    } else setPos(tgt, 0);
+  }
+  showCard(t, fast);
   busy = false; skipNow = false; $("skip").disabled = true;
-  // 演出の途中で「残りを一気に」を押されたら、この回を確定して残りへ
-  if (allNow && !autoRun) { commit(); paintHolds(); if (cur >= 6) { allNow = false; setTimeout(finish, 600); } else setTimeout(runAll, 500); }
+  // 途中で「残りを一気に」を押されたら、この回を確定して残りへ
+  if (allNow && !autoRun) { commit(); paintProg(); if (cur >= 6) { allNow = false; setTimeout(finish, 600); } else setTimeout(runAll, 500); }
 }
-function showResult(t, fast) {
-  const c = CATS[cur], d = day(), p = d.plan[cur], T = TIERS[t];
-  const R = $("res");
-  R.innerHTML = `<div class="rc">${c.n}</div><div class="rt">${T.n}</div><div class="rl">${T.l}</div>`;
-  R.className = "result t" + t; void R.offsetWidth; R.className = "result on t" + t;
+function showCard(t, fast) {
+  const c = CATS[cur], d = day(), p = d.plan[cur], T = TIERS[t], m = MSG[c.k][t][p.m];
+  $("card").innerHTML = `<div class="ans">${c.n}は<b>${T.n}</b></div><div class="stars">${"★".repeat(T.st)}${"☆".repeat(5 - T.st)}</div><div class="txt">${m[0]}<small>開運アクション：${m[1]}</small></div>`;
+  $("card").className = "card on t" + t;
   if (!fast || t >= 3) {
     S.win(t);
-    const r = $("lcd").getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
-    if (t === 4) { flash("rainbow"); burst(cx, cy, fast ? 80 : 170, ["#ff5d7a", "#ffbe4d", "#fff35c", "#62ff9a", "#4dd2ff", "#9a7bff", "#fff"], 1.4); buzz([60, 40, 60, 40, 140]); $("M").classList.add("fever", "gold"); }
-    else if (t === 3) { flash("gold"); burst(cx, cy, fast ? 50 : 100, ["#ffd24d", "#ffe9a3", "#ff9d2e", "#fff"], 1.15); buzz([40, 40, 80]); $("M").classList.add("fever", "gold"); }
-    else if (t === 2) burst(cx, cy, 28, ["#58ff9e", "#c8ffe0", "#fff"], .7);
+    const r = $("frame").getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    if (t === 4) { flash("rainbow"); burst(cx, cy, fast ? 70 : 160, ["#ff8a9a", "#ffd27a", "#fff58a", "#8dffb8", "#8ddcff", "#b9a0ff", "#fff"], 1.3); buzz([60, 40, 60, 40, 140]); }
+    else if (t === 3) { flash("gold"); burst(cx, cy, fast ? 40 : 90, ["#ffd76a", "#fff1b8", "#d9482b", "#fff"], 1.1); buzz([40, 40, 80]); }
+    else if (t === 2) burst(cx, cy, 24, ["#6dffb0", "#fff"], .6);
   }
-  const m = MSG[c.k][t][p.m];
-  $("msg").className = "msg"; $("msg").innerHTML = `${m[0]}<small>開運アクション：${m[1]}</small>`;
   if (!allNow) {
     $("after").hidden = false;
     $("reroll").disabled = !d.omamori;
-    $("reroll").textContent = d.omamori ? "お守りで再抽選" : "お守りは使用済み";
-    $("ok").textContent = cur === 5 ? "結果を見る" : "次へ";
+    $("reroll").textContent = d.omamori ? "お守りでやり直す" : "お守りは使用済み";
+    $("ok").textContent = cur === 5 ? "結果を見る" : "次の運へ";
   }
 }
 $("reroll").onclick = () => {
   const d = day();
   if (busy || !d.omamori) return;
   d.omamori = 0; d.plan[cur] = newPull(); save();
-  S.btn(); paintHolds(cur); setupTurn();
-  $("msg").textContent = "お守りの力で保留が入れ替わった！ 台をタップ";
-  if (d.plan[cur].h >= 2) S.hold();
+  S.btn(); setupTurn();
+  $("taptxt").textContent = "お守りの力で、もう一度";
 };
-function commit() {
-  const d = day(); d.cards[cur] = d.plan[cur]; save(); cur++;
-}
+function commit() { const d = day(); d.cards[cur] = d.plan[cur]; save(); cur++; }
 $("ok").onclick = () => {
   if (busy) return; S.btn(); commit();
-  if (cur >= 6) finish(); else { paintHolds(cur); setupTurn(); }
+  if (cur >= 6) finish(); else { $("taptxt").textContent = "タップで回す"; setupTurn(); }
 };
 async function runAll() {
   autoRun = true; allNow = true;
-  $("after").hidden = true; $("all").disabled = true;
   while (cur < 6) {
-    setupTurn(); $("all").disabled = true; paintHolds();
-    await spinOne(); commit(); paintHolds();
-    await new Promise(r => setTimeout(r, day().cards[cur - 1].t >= 3 ? 650 : 280));
+    setupTurn(); $("all").disabled = true;
+    await spinOne(); commit(); paintProg();
+    await sleep(day().cards[cur - 1].t >= 3 ? 600 : 300);
   }
   allNow = false; autoRun = false;
   setTimeout(finish, 300);
@@ -690,41 +625,40 @@ function finish() {
   show("sResult");
   $("today2").textContent = dateLabel() + "の運勢";
   const R = RANKS.find(x => d.score >= x.min);
-  $("stamp").textContent = R.r + "ランク"; $("stamp").style.color = R.c; $("stamp").className = "stamp";
+  $("stamp").textContent = R.r; $("stamp").className = "stamp";
   $("rtitle").textContent = R.t;
-  $("grid").innerHTML = d.cards.map((c, i) => `<div class="mc t${c.t}"><div class="c">${CATS[i].n}</div><b>${TIERS[c.t].n}</b><div class="s">${c.t === 4 ? "七七七" : c.t === 3 ? "そろい" : c.t === 2 ? "リーチ" : "—"}</div></div>`).join("");
-  const L = d.lucky;
-  $("lucky").innerHTML = `<div><small>ラッキーアイテム</small><b>${L.item}</b></div><div><small>ラッキーカラー</small><b><span class="sw" style="background:${L.hex}"></span>${L.color}</b></div><div><small>ラッキータイム</small><b>${L.time}</b></div><div><small>ラッキーナンバー・場所</small><b>${L.num}・${L.place}</b></div>`;
+  const msg = i => MSG[CATS[i].k][d.cards[i].t][d.cards[i].m || 0];
+  $("list").innerHTML = d.cards.map((c, i) => `<div class="row t${c.t}">${IC[CATS[i].k]}<span class="nm">${CATS[i].n}</span><span class="tr">${TIERS[c.t].n}</span><span class="ms">${msg(i)[0]}</span></div>`).join("");
+  const Lk = d.lucky;
+  $("lucky").innerHTML = `<div><small>ラッキーアイテム</small><b>${Lk.item}</b></div><div><small>ラッキーカラー</small><b><span class="sw" style="background:${Lk.hex}"></span>${Lk.color}</b></div><div><small>ラッキータイム</small><b>${Lk.time}</b></div><div><small>ラッキーナンバー・場所</small><b>${Lk.num}・${Lk.place}</b></div>`;
   let hi = 0, lo = 0;
   d.cards.forEach((c, i) => { if (c.t > d.cards[hi].t) hi = i; if (c.t < d.cards[lo].t) lo = i; });
-  const act = i => MSG[CATS[i].k][d.cards[i].t][d.cards[i].m][1];
-  $("adv").innerHTML = `今日の注目は<b>${CATS[hi].n}（${TIERS[d.cards[hi].t].n}）</b>。開運アクション「${act(hi)}」で、さらに運が上がります。` +
-    (d.cards[lo].t <= 1 && lo !== hi ? `<br>${CATS[lo].n}は${TIERS[d.cards[lo].t].n}。「${act(lo)}」を心がけると安心です。` : "");
+  $("adv").innerHTML = `今日いちばん良いのは<b>${CATS[hi].n}（${TIERS[d.cards[hi].t].n}）</b>。開運アクション「${msg(hi)[1]}」で、さらに運が上がります。` +
+    (d.cards[lo].t <= 1 && lo !== hi ? `<br>${CATS[lo].n}は${TIERS[d.cards[lo].t].n}。「${msg(lo)[1]}」を心がけると安心です。` : "");
   shareLinks(d, R);
   let sk = 1; { const x = new Date(); for (;;) { x.setDate(x.getDate() - 1); const v = D.days[ymd(x)]; if (v && v.done) sk++; else break; } }
-  $("streak").innerHTML = sk >= 2 ? `🔥 <b>${sk}</b>日連続！ 明日も回すと七七七が出やすくなります` : "毎日続けると、七七七（超大吉）が出やすくなります";
+  $("streak").innerHTML = sk >= 2 ? `🔥 <b>${sk}</b>日連続！ 明日も占うと超大吉が出やすくなります` : "毎日続けると、超大吉が出やすくなります";
   const days = []; for (let i = 6; i >= 0; i--) { const x = new Date(); x.setDate(x.getDate() - i); days.push(x); }
   $("week").innerHTML = days.map(x => {
     const v = D.days[ymd(x)], r = v && v.done && v.score ? RANKS.find(q => v.score >= q.min) : null;
-    return `<div><i class="${r ? "has" : ""}" style="${r ? "--tc:" + r.c : ""}">${r ? r.r : ""}</i>${x.getMonth() + 1}/${x.getDate()}</div>`;
+    return `<div><i class="${r ? "has" : ""}" style="${r ? "--tc:" + r.c : ""}">${r ? v.score : ""}</i>${x.getMonth() + 1}/${x.getDate()}</div>`;
   }).join("");
-  // ドパ度のカウントアップ
   const el = $("score"), target = d.score, t0 = performance.now(), dur = 1600; let v = -1;
   (function f(now) {
     const p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 3), nv = Math.round(target * e);
-    if (nv !== v) { v = nv; el.innerHTML = v + "<small>%</small>"; if (v % 3 === 0) S.tick(); }
+    if (nv !== v) { v = nv; el.innerHTML = v + "<small>%</small>"; if (v % 3 === 0) S.click(); }
     if (p < 1) return requestAnimationFrame(f);
-    $("stamp").className = "stamp on"; tone(196, 0, .25, "square", .08); buzz(50);
+    $("stamp").className = "stamp on"; tone(196, 0, .25, "triangle", .12); buzz(50);
     const r = el.getBoundingClientRect();
-    if (d.score >= 80) { flash(d.score >= 92 ? "rainbow" : "gold"); burst(r.left + r.width / 2, r.top + r.height / 2, d.score >= 92 ? 180 : 110, ["#ffd24d", "#ff3fb4", "#58ff9e", "#33e6ff", "#fff", "#b99bff"], 1.3); S.win(d.score >= 92 ? 4 : 3); }
+    if (d.score >= 80) { flash(d.score >= 92 ? "rainbow" : "gold"); burst(r.left + r.width / 2, r.top + r.height / 2, d.score >= 92 ? 170 : 100, ["#ffd76a", "#d9482b", "#6dffb0", "#7cc4ff", "#fff", "#ff9de0"], 1.3); S.win(d.score >= 92 ? 4 : 3); }
     else S.win(d.score >= 65 ? 2 : 1);
   })(t0);
 }
 function shareLinks(d, R) {
-  const line = d.cards.map((c, i) => CATS[i].n.replace("運", "") + (c.t === 4 ? "🌈" : c.t === 3 ? "🔥" : "") + TIERS[c.t].n).join(" ");
-  const text = `今日の開運リーチ\nドパ度 ${d.score}%【${R.r}ランク】\n${line}\nラッキーアイテム：${d.lucky.item}`;
+  const line = d.cards.map((c, i) => CATS[i].n + "：" + TIERS[c.t].n).join(" / ");
+  const text = `今日の開運ルーレット\nドパ度 ${d.score}%【${R.r}】\n${line}\nラッキーアイテム：${d.lucky.item}`;
   const url = location.protocol.startsWith("http") && !/127\.0\.0\.1|localhost/.test(location.host) ? location.origin + location.pathname : "https://uranai.hibitool.com/";
-  $("xshare").href = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(text) + "&url=" + encodeURIComponent(url) + "&hashtags=" + encodeURIComponent("開運リーチ");
+  $("xshare").href = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(text) + "&url=" + encodeURIComponent(url) + "&hashtags=" + encodeURIComponent("開運ルーレット");
   $("copy").onclick = async () => { try { await navigator.clipboard.writeText(text + "\n" + url); toast("コピーしました"); } catch (e) { toast("コピーできませんでした"); } };
 }
 function toast(t) { const el = $("toast"); el.textContent = t; el.className = "toast on"; setTimeout(() => el.className = "toast", 1600); }
@@ -735,7 +669,6 @@ setInterval(() => {
   $("countdown").textContent = pad(Math.floor(s / 3600)) + ":" + pad(Math.floor(s / 60) % 60) + ":" + pad(s % 60);
   if (todayKey() !== shownKey && !busy) { shownKey = todayKey(); titleScreen(); }
 }, 1000);
-addEventListener("resize", () => { const m = document.querySelector(".screen.on .machine"); if (m) lamps(m); });
 
 // ---- はじめ ----
 (() => { const lim = new Date(); lim.setDate(lim.getDate() - 60); const lk = ymd(lim); for (const k in D.days) { if (k < lk) delete D.days[k]; else if (!D.days[k].plan && !D.days[k].done) delete D.days[k]; } save(); })();
