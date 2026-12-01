@@ -1,0 +1,747 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>開運リーチ｜今日の運勢をパチンコ風に回す占い・七七七で超大吉</title>
+<meta name="description" content="今日の運勢を、パチンコ台のリールを回して占う無料の占い。総合運・仕事運・金運・恋愛運・健康運・対人運の6回転。保留変化・リーチ・激アツのカットイン・PUSHボタン、七がそろえば超大吉。「一気に回す」でまとめて結果もわかります。1日1回・登録不要。">
+<meta property="og:title" content="開運リーチ｜今日の運勢を回す">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#14001f">
+<link rel="canonical" href="https://uranai.hibitool.com/">
+<meta property="og:url" content="https://uranai.hibitool.com/">
+<meta property="og:image" content="https://uranai.hibitool.com/og-image.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon-48.png" sizes="48x48" type="image/png">
+<link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-title" content="開運リーチ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#14001f;--ink:#fff5fd;--sub:#c4a9d6;--pink:#ff3fb4;--cyan:#33e6ff;--gold:#ffd24d;--line:rgba(255,255,255,.14)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:radial-gradient(90% 60% at 50% 0%,#4a0a5e 0%,#22003a 45%,var(--bg) 80%) fixed;color:var(--ink);font-family:"Zen Maru Gothic",system-ui,sans-serif;font-weight:500;overflow-x:hidden;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:
+  linear-gradient(transparent 0 calc(100% - 1px),rgba(255,63,180,.12) 0) 0 0/100% 38px,
+  linear-gradient(90deg,transparent 0 calc(100% - 1px),rgba(51,230,255,.08) 0) 0 0/38px 100%;mask:linear-gradient(transparent 30%,#000)}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+#fx{position:fixed;inset:0;z-index:50;pointer-events:none;width:100%;height:100%}
+#flash{position:fixed;inset:0;z-index:40;pointer-events:none;opacity:0}
+#flash.white{background:#fff;animation:fl .45s ease-out}
+#flash.red{background:radial-gradient(circle,rgba(255,40,80,.9),rgba(255,0,60,0) 75%);animation:fl .7s ease-out}
+#flash.gold{background:radial-gradient(circle,rgba(255,225,120,.95),rgba(255,160,40,0) 75%);animation:fl .8s ease-out}
+#flash.rainbow{background:conic-gradient(#ff4d6d,#ffb84d,#fff35c,#5cff8d,#4dd2ff,#8a6bff,#ff4dd8,#ff4d6d);animation:fl 1.2s ease-out}
+@keyframes fl{0%{opacity:0}12%{opacity:.9}100%{opacity:0}}
+.screen{position:relative;z-index:1;max-width:480px;margin:0 auto;padding:14px 14px 30px;display:none;flex-direction:column;align-items:center}
+.screen.on{display:flex}
+.top{display:flex;justify-content:space-between;align-items:center;width:100%;font-size:12px;color:var(--sub)}
+.top button{font-size:12px;color:var(--sub);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.neon{font-family:"Dela Gothic One",sans-serif;font-weight:400}
+/* タイトル */
+h1{font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:clamp(46px,14vw,66px);line-height:1;margin:16px 0 0;color:#fff;letter-spacing:.02em;
+  text-shadow:0 0 6px #fff,0 0 14px var(--pink),0 0 30px var(--pink),0 0 52px #ff0090;animation:buzzlight 4s infinite}
+@keyframes buzzlight{0%,92%,100%{opacity:1}93%{opacity:.4}94%{opacity:1}96%{opacity:.6}97%{opacity:1}}
+.sub{font-family:"Dela Gothic One",sans-serif;font-size:14px;letter-spacing:.3em;color:var(--cyan);text-shadow:0 0 10px var(--cyan);margin-top:8px}
+.lead{font-size:15px;font-weight:700;text-align:center;margin:14px 0 0;line-height:1.7}
+.lead em{font-style:normal;color:var(--gold)}
+.legend{display:flex;justify-content:center;gap:6px;margin-top:12px;font-size:11px;color:var(--sub);flex-wrap:wrap}
+.legend span{display:flex;align-items:center;gap:3px}
+.boost{margin-top:12px;font-size:13px;font-weight:900;padding:5px 14px;border-radius:999px;background:rgba(255,63,180,.18);border:1px solid var(--pink);box-shadow:0 0 14px rgba(255,63,180,.5);animation:pul 1.2s ease-in-out infinite}
+@keyframes pul{50%{transform:scale(1.05)}}
+.btns{display:flex;flex-direction:column;gap:10px;width:100%;max-width:340px;margin-top:18px}
+.big{padding:16px;border-radius:14px;font-weight:900;font-size:18px;letter-spacing:.06em;color:#2b0016;
+  background:linear-gradient(180deg,#fff0a0,var(--gold) 45%,#ff9d2e);box-shadow:0 5px 0 #8a3c00,0 0 26px rgba(255,200,60,.5);transition:transform .08s}
+.big:active{transform:translateY(4px);box-shadow:0 1px 0 #8a3c00}
+.big.alt{color:#fff;background:linear-gradient(180deg,#5ef3ff,#1aa3d6);box-shadow:0 5px 0 #0b5577,0 0 22px rgba(51,230,255,.5)}
+.big small{display:block;font-size:11px;font-weight:700;letter-spacing:0;opacity:.8}
+.note{font-size:11px;color:var(--sub);margin-top:14px;text-align:center}
+/* 台 */
+.machine{position:relative;width:100%;margin-top:10px;padding:14px 12px 12px;border-radius:26px 26px 18px 18px;
+  background:linear-gradient(160deg,#ffe3fb 0%,#c9a0d8 12%,#5b2a78 40%,#2a0c40 70%,#7e3a9a 100%);box-shadow:inset 0 0 0 2px rgba(255,255,255,.5),0 0 30px rgba(255,63,180,.35),0 10px 30px rgba(0,0,0,.6)}
+.lamps{position:absolute;inset:4px;border-radius:22px 22px 14px 14px;pointer-events:none}
+.lamps i{position:absolute;width:8px;height:8px;border-radius:50%;background:#ff7ad0;box-shadow:0 0 8px #ff3fb4;animation:lamp .9s steps(1) infinite}
+@keyframes lamp{50%{background:#33e6ff;box-shadow:0 0 8px #33e6ff}}
+.machine.fever .lamps i{animation-duration:.18s}
+.machine.gold .lamps i{background:#ffd24d;box-shadow:0 0 10px #ffd24d}
+.mtitle{text-align:center;font-family:"Dela Gothic One",sans-serif;font-size:13px;letter-spacing:.25em;color:#fff;text-shadow:0 0 8px var(--pink);margin-bottom:8px}
+.lcd{position:relative;height:270px;border-radius:14px;overflow:hidden;background:radial-gradient(120% 90% at 50% 20%,#2b2f8a,#0d0b33 70%);box-shadow:inset 0 0 0 3px #0a0618,inset 0 0 30px rgba(0,0,0,.7)}
+.lcd.dark{background:radial-gradient(120% 90% at 50% 50%,#3a0015,#05000a 70%)}
+.lcd.rb{background:conic-gradient(from var(--a,0deg),#5a0b4d,#0b2f5a,#0b5a3a,#5a4a0b,#5a0b4d)}
+.catbar{position:absolute;left:0;right:0;top:8px;text-align:center;font-weight:900;font-size:15px;z-index:3;text-shadow:0 0 8px rgba(0,0,0,.8)}
+.catbar small{font-size:11px;color:var(--sub);margin-left:6px}
+.reels{position:absolute;left:50%;top:54%;transform:translate(-50%,-50%);display:flex;gap:8px;z-index:2}
+.reel{position:relative;width:84px;height:180px;overflow:hidden;border-radius:10px;background:linear-gradient(#0003,#fff1 50%,#0003);box-shadow:inset 0 0 0 1px rgba(255,255,255,.15)}
+.reel::after{content:"";position:absolute;inset:0;background:linear-gradient(#0d0b33 0%,transparent 28%,transparent 72%,#0d0b33 100%);pointer-events:none}
+.lcd.dark .reel::after{background:linear-gradient(#05000a 0%,transparent 28%,transparent 72%,#05000a 100%)}
+.strip{position:absolute;left:0;right:0;top:0;will-change:transform}
+.sym{height:60px;display:flex;align-items:center;justify-content:center;font-family:"Dela Gothic One",sans-serif;font-size:42px;line-height:1}
+.reel.spin .strip{animation:spin .22s linear infinite;filter:blur(1.5px)}
+.reel.slow .strip{animation:spin 1s linear infinite;filter:none}
+.reel.slower .strip{animation:spin 2.2s linear infinite}
+@keyframes spin{from{transform:translateY(-420px)}to{transform:translateY(-840px)}}
+.reel.hit{box-shadow:inset 0 0 0 2px var(--gold),0 0 18px var(--gold)}
+.payline{position:absolute;left:8px;right:8px;top:54%;height:60px;transform:translateY(-50%);border-top:1px dashed rgba(255,255,255,.25);border-bottom:1px dashed rgba(255,255,255,.25);z-index:3;pointer-events:none}
+.ov{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:5;pointer-events:none}
+.reachtx{font-family:"Dela Gothic One",sans-serif;font-size:54px;color:#fff;text-shadow:0 0 10px #ff2a6d,0 0 30px #ff2a6d,0 4px 0 #7a0024;opacity:0;transform:scale(2)}
+.reachtx.on{animation:slam .9s ease-out forwards}
+@keyframes slam{0%{opacity:0;transform:scale(2.4)}25%{opacity:1;transform:scale(1)}75%{opacity:1}100%{opacity:0;transform:scale(1) translateY(-40px)}}
+.cut{position:absolute;left:-10%;right:-10%;top:50%;height:96px;transform:translateY(-50%) skewY(-7deg) translateX(-120%);display:flex;align-items:center;justify-content:center;font-family:"Dela Gothic One",sans-serif;font-size:50px;letter-spacing:.06em;z-index:6;pointer-events:none}
+.cut.red{background:linear-gradient(90deg,#5a0012,#ff1f4b 30%,#ff1f4b 70%,#5a0012);color:#fff;text-shadow:0 3px 0 #5a0012,0 0 20px #fff}
+.cut.gold{background:linear-gradient(90deg,#5a3a00,#ffd24d 30%,#fff2b0 50%,#ffd24d 70%,#5a3a00);color:#5a0012;text-shadow:0 2px 0 #fff}
+.cut.rainbow{background:linear-gradient(90deg,#ff4d6d,#ffb84d,#fff35c,#5cff8d,#4dd2ff,#8a6bff,#ff4dd8);color:#fff;text-shadow:0 3px 0 #3a0050,0 0 16px #fff}
+.cut.on{animation:cutin 1.4s cubic-bezier(.2,.9,.3,1) forwards}
+@keyframes cutin{0%{transform:translateY(-50%) skewY(-7deg) translateX(-120%)}22%{transform:translateY(-50%) skewY(-7deg) translateX(0)}78%{transform:translateY(-50%) skewY(-7deg) translateX(2%)}100%{transform:translateY(-50%) skewY(-7deg) translateX(130%)}}
+.giji{position:absolute;top:36px;right:12px;font-family:"Dela Gothic One",sans-serif;font-size:26px;color:var(--cyan);text-shadow:0 0 12px var(--cyan);z-index:6;opacity:0}
+.giji.on{animation:pop 1.4s ease-out forwards}
+@keyframes pop{0%{opacity:0;transform:scale(.4)}20%{opacity:1;transform:scale(1.3)}35%{transform:scale(1)}80%{opacity:1}100%{opacity:0}}
+.result{position:absolute;inset:0;z-index:7;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(5,0,15,.55);opacity:0;pointer-events:none;transition:opacity .2s}
+.result.on{opacity:1}
+.result .rt{font-family:"Dela Gothic One",sans-serif;font-size:78px;line-height:1;color:var(--tc);text-shadow:0 4px 0 rgba(0,0,0,.4),0 0 26px var(--tg);transform:scale(.3)}
+.result.on .rt{animation:boom .5s cubic-bezier(.3,1.7,.5,1) forwards}
+@keyframes boom{to{transform:scale(1)}}
+.result .rc{font-weight:900;font-size:14px;margin-bottom:6px}
+.result .rl{font-family:"Dela Gothic One",sans-serif;font-size:16px;margin-top:8px;letter-spacing:.2em;color:var(--tc)}
+.result.t4 .rt{background:linear-gradient(90deg,#ff7d93,#ffd36b,#fff57a,#7dffae,#7ddcff,#b29bff);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 0 12px rgba(255,255,255,.7))}
+.push{position:absolute;left:50%;bottom:6px;transform:translateX(-50%) scale(0);z-index:8;width:78px;height:78px;border-radius:50%;font-family:"Dela Gothic One",sans-serif;font-size:22px;color:#fff;
+  background:radial-gradient(circle at 35% 30%,#ff8fb0,#ff1f4b 55%,#8a0020);box-shadow:0 6px 0 #5a0012,0 0 0 4px #fff,0 0 30px #ff1f4b;transition:transform .25s cubic-bezier(.3,1.7,.5,1)}
+.push.on{transform:translateX(-50%) scale(1);animation:pushpul .5s ease-in-out infinite;pointer-events:auto}
+.push.gold{background:radial-gradient(circle at 35% 30%,#fff6c0,#ffd24d 55%,#a86a00);color:#5a0012;box-shadow:0 6px 0 #6a4000,0 0 0 4px #fff,0 0 30px #ffd24d}
+@keyframes pushpul{50%{box-shadow:0 6px 0 #5a0012,0 0 0 6px #fff,0 0 50px #ff1f4b}}
+/* 保留 */
+.holds{display:flex;justify-content:center;gap:10px;margin-top:12px;align-items:flex-end;min-height:44px}
+.hold{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;color:#fff;opacity:.95;transition:.3s}
+.hold i{width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#d8d8e8 60%,#8a8aa8);box-shadow:0 2px 4px rgba(0,0,0,.5)}
+.hold.cur i{width:32px;height:32px;box-shadow:0 0 0 2px #fff,0 0 16px #fff}
+.hold.used{opacity:.25}
+.hold.used i{background:#444!important;box-shadow:none!important}
+.h1 i{background:radial-gradient(circle at 35% 30%,#d8f6ff,#33a8ff 60%,#0b4c99)}
+.h2 i{background:radial-gradient(circle at 35% 30%,#dbffe9,#2fdc7a 60%,#0b7a3c)}
+.h3 i{background:radial-gradient(circle at 35% 30%,#ffd6de,#ff1f4b 60%,#8a0020);box-shadow:0 0 12px #ff1f4b}
+.h4 i{background:radial-gradient(circle at 35% 30%,#fffbe0,#ffd24d 55%,#a86a00);box-shadow:0 0 14px #ffd24d}
+.h5 i{background:conic-gradient(#ff4d6d,#ffb84d,#fff35c,#5cff8d,#4dd2ff,#8a6bff,#ff4dd8,#ff4d6d);box-shadow:0 0 16px #ff8fe0;animation:rot 1.2s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+.hold.chg i{animation:chg .6s ease-out}
+@keyframes chg{0%{transform:scale(1.8);filter:brightness(2.5)}100%{transform:scale(1)}}
+.ctrl{display:flex;gap:8px;width:100%;margin-top:12px}
+.ctrl button{flex:1;padding:11px 6px;border-radius:12px;font-weight:900;font-size:14px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.07);white-space:nowrap}
+.ctrl button:disabled{opacity:.3}
+.ctrl .go{border:0;color:#2b0016;background:linear-gradient(180deg,#fff0a0,var(--gold) 45%,#ff9d2e);box-shadow:0 4px 0 #8a3c00}
+.msg{width:100%;margin-top:12px;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:14px;padding:11px 14px;font-size:14px;line-height:1.7;min-height:70px}
+.msg small{display:block;color:var(--gold);font-size:12px;margin-top:3px}
+.msg.dim{color:var(--sub);font-size:13px;text-align:center;display:flex;align-items:center;justify-content:center}
+/* 結果 */
+.rlabel{margin-top:14px;font-size:14px;color:var(--sub);letter-spacing:.2em}
+.score{font-family:"Dela Gothic One",sans-serif;font-size:96px;line-height:1;margin-top:4px;color:#fff;text-shadow:0 0 8px #fff,0 0 22px var(--pink),0 0 44px #ff0090}
+.score small{font-size:30px}
+.stamp{margin-top:6px;font-family:"Dela Gothic One",sans-serif;font-size:22px;padding:6px 18px;border:3px solid currentColor;border-radius:10px;transform:rotate(-6deg) scale(2.2);opacity:0;transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .2s;text-shadow:0 0 10px currentColor}
+.stamp.on{transform:rotate(-6deg) scale(1);opacity:1}
+.rtitle{margin-top:12px;font-size:18px;font-weight:900;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%;margin-top:16px}
+.mc{border-radius:12px;padding:8px 4px 10px;text-align:center;border:2px solid var(--tc);background:rgba(0,0,0,.35);box-shadow:0 0 12px var(--tg)}
+.mc .c{font-size:11px}
+.mc .s{font-family:"Dela Gothic One",sans-serif;font-size:11px;letter-spacing:.1em;opacity:.8}
+.mc b{display:block;font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:24px;color:var(--tc)}
+.mc.t4{border-color:transparent;background:linear-gradient(#1e0630,#1e0630) padding-box,conic-gradient(#ff5d7a,#ffbe4d,#fff35c,#62ff9a,#4dd2ff,#9a7bff,#ff5d7a) border-box}
+.mc.t4 b{background:linear-gradient(90deg,#ff7d93,#ffd36b,#7dffae,#7ddcff,#b29bff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lucky{width:100%;margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.lucky div{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+.lucky small{display:block;font-size:11px;color:var(--sub)}
+.lucky b{font-size:15px}
+.lucky .sw{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px;border:1px solid rgba(255,255,255,.5)}
+.adv{width:100%;margin-top:10px;background:rgba(255,210,77,.09);border:1px solid rgba(255,210,77,.35);border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.7}
+.adv b{color:var(--gold)}
+.share{display:flex;gap:10px;width:100%;margin-top:14px}
+.share a,.share button{flex:1;text-align:center;padding:13px 8px;border-radius:12px;font-weight:900;font-size:15px;text-decoration:none;color:inherit}
+.share .x{background:#000;border:1px solid rgba(255,255,255,.35)}
+.share .cp{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.06)}
+.next{margin-top:18px;text-align:center;font-size:13px;color:var(--sub)}
+.next b{display:block;font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:30px;color:var(--ink);text-shadow:0 0 10px var(--cyan)}
+.week{display:flex;gap:6px;margin-top:12px}
+.week div{width:40px;text-align:center;font-size:10px;color:var(--sub)}
+.week i{display:block;width:30px;height:30px;margin:0 auto 3px;border-radius:50%;border:1px dashed var(--line);font-style:normal;font-family:"Dela Gothic One",sans-serif;font-size:12px;line-height:28px;color:var(--ink)}
+.week i.has{border:2px solid var(--tc);box-shadow:0 0 8px var(--tc)}
+.streak{margin-top:10px;font-size:14px;font-weight:700;text-align:center}
+.streak b{color:var(--gold);font-size:18px}
+.read{width:100%;margin-top:30px;font-size:13px;color:#e2d0ee;line-height:1.8}
+.read h2{font-size:16px;color:var(--ink);margin:18px 0 6px}
+.read dt{font-weight:700;color:var(--ink);margin-top:10px}
+.read dd{margin:2px 0 0}
+.read table{border-collapse:collapse;font-size:12px;margin-top:6px}
+.read td{border:1px solid var(--line);padding:3px 8px}
+footer{position:relative;z-index:1;text-align:center;font-size:12px;color:var(--sub);padding:10px 16px 34px}
+footer a{color:var(--sub)}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:rgba(0,0,0,.85);padding:8px 16px;border-radius:999px;font-size:13px;z-index:60;opacity:0;transition:.3s;pointer-events:none}
+.toast.on{opacity:1}
+.shake{animation:shk .08s linear 6}
+@keyframes shk{25%{translate:-5px 2px}50%{translate:4px -3px}75%{translate:-3px 3px}}
+/* レア度の色 */
+.t0{--tc:#9fb0cc;--tg:rgba(150,170,210,.35)}
+.t1{--tc:#62c6ff;--tg:rgba(80,170,255,.5)}
+.t2{--tc:#58ff9e;--tg:rgba(90,255,170,.45)}
+.t3{--tc:#ffd24d;--tg:rgba(255,200,60,.8)}
+.t4{--tc:#ffffff;--tg:rgba(255,140,230,.9)}
+/* 図柄の色 */
+.s0{color:#ff8fb0}.s1{color:#ffb3d9}.s2{color:#e8f4ff}.s3{color:#7dffb0}.s4{color:#5ee7ff}.s5{color:#ffd24d}
+.s6{color:#ff2a4b;text-shadow:0 0 10px #ff2a4b,0 2px 0 #fff}
+@media (prefers-reduced-motion:reduce){h1,.boost,.lamps i,.push.on,.h5 i{animation:none}}
+</style>
+<!--FAQ--><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "1日に何回回せますか？", "acceptedAnswer": {"@type": "Answer", "text": "1日1回です。日付が変わる0時に、新しい運勢を回せるようになります。途中でページを閉じても、続きから回せます。"}}, {"@type": "Question", "name": "それぞれの運勢が出る確率は？", "acceptedAnswer": {"@type": "Answer", "text": "通常は、超大吉 約4%・大吉 約22%・中吉 約34%・小吉 約32%・凶 約8%です。毎日続けると、3日目から超大吉が少しずつ出やすくなります（最大で通常の2倍ほど）。"}}, {"@type": "Question", "name": "本物のパチンコと関係はありますか？", "acceptedAnswer": {"@type": "Answer", "text": "ありません。お金もメダルも使わない、無料の占い遊びです。演出の雰囲気だけを楽しんでください。"}}, {"@type": "Question", "name": "結果は当たりますか？", "acceptedAnswer": {"@type": "Answer", "text": "一日をちょっと楽しく始めるための遊びです。結果は気分を上げるヒントとして楽しみ、大事な決めごとには使わないでください。"}}, {"@type": "Question", "name": "データはどこに保存されますか？", "acceptedAnswer": {"@type": "Answer", "text": "その日の結果と連続日数は、この端末のブラウザの中にだけ保存します。サーバーには送りません。"}}]}</script><!--/FAQ-->
+</head>
+<body>
+<div id="flash"></div>
+<canvas id="fx"></canvas>
+
+<!-- タイトル -->
+<section class="screen" id="sTitle">
+  <div class="top"><span id="today"></span><button class="snd" type="button">🔊 音あり</button></div>
+  <h1>開運リーチ</h1>
+  <div class="sub">KAIUN REACH</div>
+  <div class="machine" id="demoM">
+    <div class="lamps"></div>
+    <div class="mtitle">TODAY'S FORTUNE</div>
+    <div class="lcd"><div class="payline"></div><div class="reels" id="demoReels"></div></div>
+  </div>
+  <p class="lead">6つの運をリールで回す。<br><em>七・七・七</em>がそろったら超大吉。</p>
+  <div class="legend">保留の色＝期待度：
+    <span class="hold"><i style="width:12px;height:12px"></i>白</span>
+    <span class="hold h1"><i style="width:12px;height:12px"></i>青</span>
+    <span class="hold h2"><i style="width:12px;height:12px"></i>緑</span>
+    <span class="hold h3"><i style="width:12px;height:12px"></i>赤</span>
+    <span class="hold h4"><i style="width:12px;height:12px"></i>金</span>
+    <span class="hold h5"><i style="width:12px;height:12px"></i>虹</span>
+  </div>
+  <div class="boost" id="boost" hidden></div>
+  <div class="btns">
+    <button class="big" id="start" type="button">じっくり回す<small>リーチや激アツの演出つき</small></button>
+    <button class="big alt" id="quick" type="button">一気に回す ≫<small>6つまとめて結果だけ</small></button>
+  </div>
+  <p class="note">回せるのは1日1回。0時に新しい運勢になります。</p>
+</section>
+
+<!-- 回す -->
+<section class="screen" id="sDraw">
+  <div class="top"><span id="cnt">1 / 6</span><button class="snd" type="button">🔊 音あり</button></div>
+  <div class="machine" id="M">
+    <div class="lamps"></div>
+    <div class="mtitle">KAIUN REACH</div>
+    <div class="lcd" id="lcd">
+      <div class="catbar" id="catbar"></div>
+      <div class="payline"></div>
+      <div class="reels" id="reels"></div>
+      <div class="giji" id="giji"></div>
+      <div class="ov"><div class="reachtx" id="reachtx">リーチ！</div></div>
+      <div class="cut" id="cut"></div>
+      <div class="result" id="res"></div>
+      <button class="push" id="push" type="button">PUSH</button>
+    </div>
+    <div class="holds" id="holds"></div>
+  </div>
+  <div class="ctrl">
+    <button id="skip" type="button">SKIP ≫</button>
+    <button id="all" type="button">残りを一気に ≫≫</button>
+  </div>
+  <div class="msg dim" id="msg">台をタップすると回ります</div>
+  <div class="ctrl" id="after" hidden>
+    <button id="reroll" type="button">お守りで再抽選</button>
+    <button class="go" id="ok" type="button">次へ</button>
+  </div>
+</section>
+
+<!-- 結果 -->
+<section class="screen" id="sResult">
+  <div class="top"><span id="today2"></span><button class="snd" type="button">🔊 音あり</button></div>
+  <div class="rlabel">今日のドパ度</div>
+  <div class="score" id="score">0<small>%</small></div>
+  <div class="stamp" id="stamp"></div>
+  <div class="rtitle" id="rtitle"></div>
+  <div class="grid" id="grid"></div>
+  <div class="lucky" id="lucky"></div>
+  <div class="adv" id="adv"></div>
+  <div class="share">
+    <a class="x" id="xshare" target="_blank" rel="noopener">𝕏 でシェア</a>
+    <button class="cp" id="copy" type="button">結果をコピー</button>
+  </div>
+  <div class="next">次の運勢まで<b id="countdown">--:--:--</b></div>
+  <div class="streak" id="streak"></div>
+  <div class="week" id="week"></div>
+
+  <section class="read">
+    <h2>開運リーチの遊び方</h2>
+    <p>総合運・仕事運・金運・恋愛運・健康運・対人運の6つを、パチンコ台のようなリールで1つずつ回します。台の下の「保留玉」の色が期待度で、白→青→緑→赤→金→虹の順に良い結果が出やすくなります（ガセもあります）。</p>
+    <table>
+      <tr><td>リーチなし</td><td>凶・小吉</td></tr>
+      <tr><td>リーチはずれ</td><td>中吉（小吉のことも）</td></tr>
+      <tr><td>図柄がそろう</td><td>大吉</td></tr>
+      <tr><td>七・七・七</td><td>超大吉</td></tr>
+    </table>
+    <p>「激アツ」のカットインや PUSH ボタンが出たらチャンス。「一気に回す」や「SKIP」を使えば、演出を飛ばして結果だけを見られます。気に入らない結果は、1日1回だけ「お守り」で再抽選できます（前より悪くなることもあります）。</p>
+    <h2>よくある質問</h2>
+    <dl class="faq">
+      <dt>1日に何回回せますか？</dt>
+      <dd>1日1回です。日付が変わる0時に、新しい運勢を回せるようになります。途中でページを閉じても、続きから回せます。</dd>
+      <dt>それぞれの運勢が出る確率は？</dt>
+      <dd>通常は、超大吉 約4%・大吉 約22%・中吉 約34%・小吉 約32%・凶 約8%です。毎日続けると、3日目から超大吉が少しずつ出やすくなります（最大で通常の2倍ほど）。</dd>
+      <dt>本物のパチンコと関係はありますか？</dt>
+      <dd>ありません。お金もメダルも使わない、無料の占い遊びです。演出の雰囲気だけを楽しんでください。</dd>
+      <dt>結果は当たりますか？</dt>
+      <dd>一日をちょっと楽しく始めるための遊びです。結果は気分を上げるヒントとして楽しみ、大事な決めごとには使わないでください。</dd>
+      <dt>データはどこに保存されますか？</dt>
+      <dd>その日の結果と連続日数は、この端末のブラウザの中にだけ保存します。サーバーには送りません。</dd>
+    </dl>
+  </section>
+</section>
+
+<footer><a href="https://hibitool.com/">日々のツール（hibitool.com）</a> ・ <a href="https://hibitool.com/privacy.html">プライバシーポリシー</a></footer>
+<div class="toast" id="toast"></div>
+
+<script>
+const KEY = "uranai-data";
+const $ = id => document.getElementById(id);
+const pad = n => String(n).padStart(2, "0");
+const ymd = d => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+const WD = "日月火水木金土";
+const rnd = Math.random;
+const pick = a => a[Math.floor(rnd() * a.length)];
+
+const CATS = [
+  { k: "sou", n: "総合運" }, { k: "shigoto", n: "仕事運" }, { k: "kin", n: "金運" },
+  { k: "ren", n: "恋愛運" }, { k: "ken", n: "健康運" }, { k: "hito", n: "対人運" }
+];
+const TIERS = [
+  { n: "凶", p: 8, s: 22, l: "ハズレ" },
+  { n: "小吉", p: 32, s: 48, l: "ちょいアタリ" },
+  { n: "中吉", p: 34, s: 66, l: "アタリ" },
+  { n: "大吉", p: 22, s: 86, l: "大当たり" },
+  { n: "超大吉", p: 4, s: 100, l: "超・大当たり" }
+];
+const SYMS = ["福", "桜", "鶴", "亀", "宝", "富", "七"]; // 6 = 七（超大吉）
+const MSG = {
+  sou: [
+    [["小さなつまずきがあっても、それで厄落とし完了。午後からは流れが戻ります。", "いつもより5分早く家を出る"], ["焦るほど空回りしやすい日。ひとつずつ片付ければ大丈夫。", "やることを3つだけ紙に書く"]],
+    [["大きな波はないけれど、穏やかに過ごせる一日。", "机の上をひとつだけ片付ける"], ["ちょっとした「ラッキー」を見つけるほど運が育つ日。", "空の写真を1枚撮る"]],
+    [["いい流れに乗れる日。迷ったら「やってみる」を選んで。", "朝いちばんに好きな曲をかける"], ["思っていたより物事がスムーズに進みそう。", "後回しにしていたことを1つ終わらせる"]],
+    [["追い風が吹いています！ 今日始めたことは育ちやすい。", "新しいことを1つ始める"], ["何をやっても手ごたえのある日。自分を信じて大丈夫。", "鏡の前で笑ってみる"]],
+    [["数年に一度レベルの最強の日！ 遠慮せずに大きく動いて。", "やりたかったことを今日やる"], ["あなたの周りに幸運が集まっています。直感が冴えわたる日。", "最初に浮かんだ答えを信じる"]]
+  ],
+  shigoto: [
+    [["確認ミスに注意。送る前にもう一度見直すと吉。", "メールは送信前に3秒待つ"], ["今日は守りの日。新しい提案は明日以降がおすすめ。", "引き継ぎメモを丁寧に書く"]],
+    [["コツコツ進めた作業が、あとで効いてくる日。", "タスクを15分ずつ区切る"], ["地味な仕事ほど評価につながりやすい日。", "書類の整理をする"]],
+    [["段取りがうまくはまる日。午前中に重い仕事を。", "朝イチで一番重い仕事に手をつける"], ["相談すると話が早く進みそう。", "気になっていることを1つ相談する"]],
+    [["発言が通りやすい日。温めていたアイデアを出してみて。", "会議で最初に発言する"], ["集中力が抜群。いつもの2倍進むかも。", "通知を切って45分集中する"]],
+    [["大チャンス到来！ ここ一番の勝負は今日がベスト。", "いちばん大事な連絡を今日入れる"], ["あなたの仕事ぶりを見ている人がいます。評価が上がる予感。", "いつもより1つ多く気を配る"]]
+  ],
+  kin: [
+    [["衝動買いに注意。「本当に要る？」と一度考えて。", "カートの中身を1日寝かせる"], ["小銭の出入りが多い日。財布の中を整えると流れが戻ります。", "レシートを財布から出す"]],
+    [["大きな出費はなく、安定した一日。", "家計簿アプリを1回開く"], ["節約が楽しくなる日。小さな工夫が貯金に。", "水筒を持って出かける"]],
+    [["ポイントやクーポンに縁がある日。", "使えるクーポンがないか見てみる"], ["お金の使い方が上手になる日。満足度の高い買い物ができそう。", "欲しいものリストを見直す"]],
+    [["臨時収入や、うれしいおまけの予感。", "財布のお札の向きをそろえる"], ["買い物運が絶好調。探していたものが見つかるかも。", "前から気になっていたお店に行く"]],
+    [["金運爆上がり！ 思わぬところからお金の話が舞い込むかも。", "黄色いものを身につける"], ["何を選んでもお得になる最強の日。自分へのごほうびも◎", "小さなごほうびを1つ買う"]]
+  ],
+  ren: [
+    [["言葉が少し強く伝わりやすい日。やわらかい言い方を意識して。", "「ありがとう」を多めに言う"], ["今日はひとりの時間を大切にすると、魅力がたまります。", "早めにお風呂に入る"]],
+    [["ゆっくり進展する日。焦らず自然体で。", "好きな香りをまとう"], ["何気ない会話から距離が縮まるかも。", "相手の話を最後まで聞く"]],
+    [["笑顔が魅力を引き出す日。表情を明るく。", "明るい色の服を着る"], ["連絡をとるならお昼過ぎがおすすめ。", "気になる人にひとことメッセージ"]],
+    [["ときめき運が上昇中！ 出会いや進展のチャンス。", "いつもと違う道を歩く"], ["大切な人との仲が深まる日。素直な気持ちを伝えて。", "感謝を言葉にして伝える"]],
+    [["運命級のときめきの予感！ 今日のあなたは最高に輝いています。", "思い切って誘ってみる"], ["想いが伝わる最強の日。言えなかったことを伝えるなら今日。", "ずっと言いたかったことを伝える"]]
+  ],
+  ken: [
+    [["無理は禁物。少しでも疲れを感じたら休んで。", "今日は30分早く寝る"], ["体が冷えやすい日。温かい飲み物を。", "白湯を1杯飲む"]],
+    [["体調は安定。軽く体を動かすと調子が上がります。", "階段を使う"], ["水分をしっかりとると、午後のだるさが減りそう。", "コップ1杯の水をこまめに飲む"]],
+    [["体が軽く感じる日。散歩が気持ちいい。", "10分歩く"], ["食べたものが力になる日。旬のものを食べて。", "野菜を一品増やす"]],
+    [["エネルギー満タン！ 運動の成果が出やすい日。", "ストレッチを5分"], ["よく眠れて疲れもとれる日。睡眠の質が上がります。", "寝る前にスマホを置く"]],
+    [["絶好調！ 体も心も軽く、何でもできそうな日。", "思い切り体を動かす"], ["心身ともに最高のコンディション。新しい健康習慣を始めるなら今日。", "続けたい習慣を今日始める"]]
+  ],
+  hito: [
+    [["すれ違いが起きやすい日。早とちりに気をつけて。", "返事の前に相手の話を確かめる"], ["今日は聞き役に回るとうまくいきます。", "相づちを丁寧にする"]],
+    [["いつもどおりの関係が心地よい日。", "あいさつを自分からする"], ["ちょっとした気づかいが好印象に。", "相手の名前を呼んで話す"]],
+    [["会話がはずむ日。久しぶりの人に連絡を。", "最近話していない人に連絡する"], ["助け合いがうまくいく日。頼るのも◎", "ひとつ人にお願いしてみる"]],
+    [["人気運が上昇！ あなたの周りに人が集まります。", "ランチに誰かを誘う"], ["うれしい知らせが届くかも。人とのつながりが運を運びます。", "SNSで誰かをほめる"]],
+    [["最強の人望デー！ 頼みごともお願いも通りやすい日。", "会いたい人に会いに行く"], ["出会う人みんなが味方になる日。新しい縁が人生を変えるかも。", "初めての集まりに顔を出す"]]
+  ]
+};
+const ITEMS = ["ハンカチ", "腕時計", "ボールペン", "キーホルダー", "マグカップ", "イヤホン", "手帳", "折りたたみ傘", "リップクリーム", "スニーカー", "メガネ", "ヘアゴム", "コンビニのプリン", "あめ玉", "缶コーヒー", "観葉植物", "ハンドクリーム", "トートバッグ", "付せん", "マスキングテープ", "おにぎり", "チョコレート", "文庫本", "モバイルバッテリー"];
+const COLORS = [["ゴールド", "#ffcf4a"], ["スカイブルー", "#6fc3ff"], ["ミントグリーン", "#7dffb0"], ["コーラルピンク", "#ff7a8a"], ["ラベンダー", "#b99bff"], ["ホワイト", "#ffffff"], ["ネイビー", "#2b3a8a"], ["オレンジ", "#ff9d2e"], ["レッド", "#ff4d5e"], ["ベージュ", "#e3cfa6"], ["ターコイズ", "#2fd3c8"], ["シルバー", "#c9cfd8"]];
+const TIMES = ["7時〜9時", "9時〜11時", "11時〜13時", "13時〜15時", "15時〜17時", "17時〜19時", "19時〜21時", "21時〜23時"];
+const PLACES = ["コンビニ", "駅のホーム", "公園", "本屋", "カフェ", "キッチン", "ベランダ", "スーパー", "会社のデスク", "電車の中", "玄関", "お風呂"];
+const RANKS = [
+  { min: 92, r: "SS", t: "神回転デー！ 今日のあなたは無敵です", c: "#ff8fd8" },
+  { min: 80, r: "S", t: "確変突入！ 攻めるほど運が開く日", c: "#ffd24d" },
+  { min: 65, r: "A", t: "いい流れの日。チャンスは逃さずに", c: "#58ff9e" },
+  { min: 48, r: "B", t: "ふつうが一番。穏やかに過ごせる日", c: "#62c6ff" },
+  { min: 0, r: "C", t: "充電の日。明日の大当たりへの貯玉中", c: "#9fb0cc" }
+];
+
+// ---- 保存 ----
+let D = { days: {}, snd: 1 };
+try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.days) D = Object.assign(D, s); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(D)); } catch (e) {} };
+const todayKey = () => ymd(new Date());
+function prevStreak() { const d = new Date(); let n = 0; for (;;) { d.setDate(d.getDate() - 1); const v = D.days[ymd(d)]; if (v && v.done) n++; else break; } return n; }
+const boostPct = () => Math.min(4, Math.max(0, prevStreak() - 1)); // 3日目から +1%ずつ
+function drawTier() {
+  const b = boostPct(), w = TIERS.map((t, i) => i === 4 ? t.p + b : i === 2 ? t.p - b : t.p);
+  let r = rnd() * w.reduce((a, x) => a + x, 0);
+  for (let i = 0; i < w.length; i++) if ((r -= w[i]) < 0) return i;
+  return 2;
+}
+// 保留の色（0白 1青 2緑 3赤 4金 5虹）。ガセもまぜる
+function holdFor(t) {
+  const W = [
+    [[0, 92], [1, 8]],
+    [[0, 70], [1, 25], [2, 5]],
+    [[0, 30], [1, 35], [2, 27], [3, 8]],
+    [[1, 10], [2, 25], [3, 42], [4, 23]],
+    [[2, 5], [3, 25], [4, 40], [5, 30]]
+  ][t];
+  let r = rnd() * 100; for (const [c, p] of W) if ((r -= p) < 0) return c; return 0;
+}
+function newPull() { const t = drawTier(); return { t, m: Math.floor(rnd() * 2), h: holdFor(t) }; }
+function day() {
+  const k = todayKey();
+  if (!D.days[k]) D.days[k] = { plan: Array.from({ length: 6 }, newPull), cards: [], omamori: 1, done: 0 };
+  return D.days[k];
+}
+
+// ---- 音 ----
+let AC = null;
+function ac() { if (!AC) try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} if (AC && AC.state === "suspended") AC.resume(); return AC; }
+function tone(f, t0, dur, type = "sine", vol = .14, f2) {
+  if (!D.snd) return; const a = ac(); if (!a) return;
+  const o = a.createOscillator(), g = a.createGain(), t = a.currentTime + t0;
+  o.type = type; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + dur);
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+  o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + dur + .05);
+}
+const S = {
+  start: () => { tone(330, 0, .25, "square", .05, 990); },
+  stop: () => { tone(160, 0, .08, "square", .08); tone(90, 0, .1, "sine", .2); },
+  tick: () => tone(1400, 0, .03, "square", .025),
+  reach: () => { [880, 1175, 880, 1175, 1568].forEach((f, i) => tone(f, i * .09, .12, "square", .06)); },
+  kyuin: () => { tone(200, 0, .6, "sawtooth", .07, 2400); tone(400, .05, .6, "square", .04, 3200); },
+  cut: () => { tone(110, 0, .5, "sawtooth", .12, 55); tone(1760, 0, .3, "square", .05); },
+  giji: n => { for (let i = 0; i < n; i++) tone(660 + i * 220, i * .06, .15, "triangle", .1); },
+  hold: () => { tone(1568, 0, .12, "triangle", .1); tone(2093, .08, .2, "triangle", .1); },
+  push: () => { tone(80, 0, .6, "sawtooth", .15, 40); tone(1200, 0, .6, "square", .05, 3000); },
+  win: t => {
+    const sc = [523, 659, 784, 1047, 1319, 1568, 2093];
+    if (t === 0) { tone(300, 0, .3, "sawtooth", .05, 150); return; }
+    const n = [0, 2, 3, 6, 7][t];
+    for (let i = 0; i < n; i++) tone(sc[i], i * .07, .4, t >= 3 ? "square" : "triangle", t >= 3 ? .06 : .1);
+    if (t >= 3) for (let r = 0; r < (t === 4 ? 3 : 1); r++) [1047, 1319, 1568, 2093].forEach((f, i) => tone(f, .6 + r * .45 + i * .08, .3, "square", .05));
+  },
+  btn: () => { tone(988, 0, .08); tone(1319, .06, .12); }
+};
+function setSnd() { document.querySelectorAll(".snd").forEach(b => b.textContent = D.snd ? "🔊 音あり" : "🔇 音なし"); }
+document.querySelectorAll(".snd").forEach(b => b.onclick = () => { D.snd = D.snd ? 0 : 1; save(); setSnd(); if (D.snd) tone(880, 0, .12); });
+const buzz = p => { try { navigator.vibrate && navigator.vibrate(p); } catch (e) {} };
+
+// ---- 紙吹雪・フラッシュ ----
+const FX = $("fx"), fx = FX.getContext("2d"); let parts = [], fxOn = false;
+function sizeFx() { FX.width = innerWidth * devicePixelRatio; FX.height = innerHeight * devicePixelRatio; }
+function burst(x, y, n, colors, power = 1) {
+  for (let i = 0; i < n; i++) {
+    const a = rnd() * Math.PI * 2, v = (rnd() * 9 + 3) * power;
+    parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 4 * power, r: rnd() * 5 + 3, c: pick(colors), rot: rnd() * 6, vr: rnd() * .3 - .15, life: 90 + rnd() * 50, sq: rnd() < .6 });
+  }
+  if (!fxOn) { fxOn = true; requestAnimationFrame(stepFx); }
+}
+function stepFx() {
+  const k = devicePixelRatio; fx.clearRect(0, 0, FX.width, FX.height);
+  parts = parts.filter(p => p.life > 0);
+  for (const p of parts) {
+    p.vy += .25; p.vx *= .985; p.x += p.vx; p.y += p.vy; p.rot += p.vr; p.life--;
+    fx.save(); fx.globalAlpha = Math.min(1, p.life / 30); fx.translate(p.x * k, p.y * k); fx.rotate(p.rot); fx.fillStyle = p.c;
+    if (p.sq) fx.fillRect(-p.r * k, -p.r * .5 * k, p.r * 2 * k, p.r * k); else { fx.beginPath(); fx.arc(0, 0, p.r * .8 * k, 0, 7); fx.fill(); }
+    fx.restore();
+  }
+  if (parts.length) requestAnimationFrame(stepFx); else { fxOn = false; fx.clearRect(0, 0, FX.width, FX.height); }
+}
+function flash(kind) { const f = $("flash"); f.className = ""; void f.offsetWidth; f.className = kind; }
+addEventListener("resize", sizeFx); sizeFx();
+function lamps(m) {
+  const L = m.querySelector(".lamps"), w = m.offsetWidth - 8, h = m.offsetHeight - 8, pts = [], gap = 22;
+  for (let x = 14; x < w - 10; x += gap) { pts.push([x, 2]); pts.push([x, h - 10]); }
+  for (let y = 24; y < h - 20; y += gap) { pts.push([2, y]); pts.push([w - 10, y]); }
+  L.innerHTML = pts.map(([x, y], i) => `<i style="left:${x}px;top:${y}px;animation-delay:${(i % 2) * .45}s"></i>`).join("");
+}
+
+// ---- リール ----
+const H = 60, N = SYMS.length; // 1コマ 60px・7図柄
+function makeReels(box) {
+  let html = "";
+  for (let r = 0; r < 3; r++) {
+    let s = "";
+    for (let k = 0; k < 4; k++) SYMS.forEach((y, i) => s += `<div class="sym s${i}">${y}</div>`);
+    html += `<div class="reel"><div class="strip"></div></div>`.replace('<div class="strip"></div>', `<div class="strip">${s}</div>`);
+  }
+  box.innerHTML = html;
+  return [...box.querySelectorAll(".reel")];
+}
+// 図柄 i を真ん中の段に止める（ストリップは 7図柄×4 周。2周目を使う）
+function stopAt(reel, i, instant) {
+  const st = reel.querySelector(".strip");
+  reel.classList.remove("spin", "slow", "slower");
+  const y = -((N + i - 1) * H);
+  st.style.transition = instant ? "none" : "transform .32s cubic-bezier(.2,1.6,.4,1)";
+  st.style.transform = `translateY(${y}px)`;
+  reel.dataset.sym = i;
+}
+function spinR(reel, mode = "spin") { const st = reel.querySelector(".strip"); st.style.transition = "none"; st.style.transform = ""; reel.classList.remove("spin", "slow", "slower", "hit"); reel.classList.add(mode); }
+// 結果に合わせた出目 [左, 中, 右] とリーチかどうか
+function outcome(t) {
+  const a = Math.floor(rnd() * 6);
+  if (t === 4) return { s: [6, 6, 6], reach: true };
+  if (t === 3) return { s: [a, a, a], reach: true };
+  if (t === 2 || (t === 1 && rnd() < .2)) { const m = (a + (rnd() < .5 ? 1 : N - 1)) % N; return { s: [a, m, a], reach: true }; }
+  let b; do { b = Math.floor(rnd() * N); } while (b === a);
+  return { s: [a, Math.floor(rnd() * N), b], reach: false };
+}
+
+// ---- 画面 ----
+function show(id) { document.querySelectorAll(".screen").forEach(s => s.classList.toggle("on", s.id === id)); scrollTo(0, 0); const m = document.querySelector(".screen.on .machine"); if (m) lamps(m); }
+const dateLabel = () => { const n = new Date(); return (n.getMonth() + 1) + "月" + n.getDate() + "日（" + WD[n.getDay()] + "）"; };
+let demoTimer = null;
+function titleScreen() {
+  $("today").textContent = dateLabel();
+  const b = boostPct();
+  $("boost").hidden = !b;
+  if (b) $("boost").textContent = `🔥 ${prevStreak() + 1}日連続ボーナス！ 七七七の確率UP中`;
+  const d = D.days[todayKey()];
+  $("start").firstChild.textContent = d && d.cards.length ? "続きを回す" : "じっくり回す";
+  show("sTitle");
+  // デモ回転
+  const rs = makeReels($("demoReels"));
+  clearInterval(demoTimer);
+  const demo = () => { rs.forEach(r => spinR(r)); rs.forEach((r, i) => setTimeout(() => stopAt(r, Math.floor(rnd() * N)), 700 + i * 350)); };
+  demo(); demoTimer = setInterval(demo, 3200);
+}
+$("start").onclick = () => { ac(); S.btn(); clearInterval(demoTimer); startDraw(false); };
+$("quick").onclick = () => { ac(); S.btn(); clearInterval(demoTimer); startDraw(true); };
+
+// ---- 回す ----
+let cur = 0, reels = [], busy = false, skipNow = false, allNow = false, autoRun = false, wake = null;
+const wait = ms => new Promise(r => { if (skipNow) return r(); const id = setTimeout(r, ms); wake = () => { clearTimeout(id); r(); }; });
+function startDraw(quick) {
+  const d = day(); save();
+  cur = d.cards.length;
+  if (cur >= 6) { finish(); return; }
+  show("sDraw");
+  reels = makeReels($("reels"));
+  reels.forEach(r => stopAt(r, Math.floor(rnd() * N), true));
+  paintHolds(); setupTurn();
+  if (quick) { allNow = true; runAll(); }
+}
+function paintHolds(changed) {
+  const d = day();
+  $("holds").innerHTML = CATS.map((c, i) => {
+    const used = i < d.cards.length, p = d.plan[i];
+    return `<div class="hold${used ? " used" : ""}${i === cur ? " cur" : ""}${p.h ? " h" + p.h : ""}${changed === i ? " chg" : ""}"><i></i>${c.n.replace("運", "")}</div>`;
+  }).join("");
+  $("cnt").textContent = Math.min(cur + 1, 6) + " / 6";
+}
+function setupTurn() {
+  $("catbar").innerHTML = `${CATS[cur].n}<small>${cur + 1} / 6</small>`;
+  $("res").className = "result"; $("res").innerHTML = "";
+  $("lcd").className = "lcd"; $("M").className = "machine";
+  $("after").hidden = true; $("msg").className = "msg dim"; $("msg").textContent = "台をタップすると回ります";
+  $("skip").disabled = true; $("all").disabled = false;
+  reels.forEach(r => r.classList.remove("hit"));
+}
+$("lcd").onclick = e => { if (e.target.closest(".push")) return; if (!busy && $("after").hidden) spinOne(); };
+$("skip").onclick = () => { if (busy) { skipNow = true; wake && wake(); pushResolve && pushResolve(); } };
+$("all").onclick = () => {
+  allNow = true; skipNow = true; wake && wake(); pushResolve && pushResolve();
+  if (!busy) { if (!$("after").hidden) commit(); runAll(); }
+};
+let pushResolve = null;
+function waitPush(gold) {
+  const b = $("push"); b.className = "push on" + (gold ? " gold" : "");
+  return new Promise(r => {
+    if (skipNow || allNow) { b.className = "push"; return r(); }
+    const done = () => { b.className = "push"; pushResolve = null; clearTimeout(to); r(); };
+    pushResolve = done; b.onclick = e => { e.stopPropagation(); S.push(); buzz([80, 40, 120]); flash("white"); done(); };
+    const to = setTimeout(done, 5000);
+  });
+}
+function callout(el, cls, html) { el.innerHTML = html; el.className = cls; void el.offsetWidth; el.className = cls + " on"; }
+async function spinOne(rerolled) {
+  if (busy) return;
+  busy = true; skipNow = false;
+  $("skip").disabled = false;
+  const d = day(), p = d.plan[cur], t = p.t, o = outcome(t), fast = allNow;
+  $("msg").className = "msg dim"; $("msg").textContent = fast ? "一気に回しています…" : "回転中…";
+  // 保留の色の予告
+  if (!fast && p.h >= 3) { S.hold(); buzz(30); }
+  // 回転開始
+  reels.forEach(r => spinR(r)); S.start();
+  if (!fast) {
+    // 疑似連（良い結果ほど続く）
+    const g = t === 4 ? 3 : t === 3 ? 2 + (rnd() < .5) : t === 2 && rnd() < .35 ? 2 : 1;
+    for (let k = 2; k <= g && !skipNow; k++) {
+      await wait(650);
+      reels.forEach(r => stopAt(r, Math.floor(rnd() * N)));
+      await wait(260);
+      callout($("giji"), "giji", "NEXT ×" + k); S.giji(k); $("M").classList.add("shake"); setTimeout(() => $("M").classList.remove("shake"), 500);
+      reels.forEach(r => spinR(r));
+    }
+  }
+  await wait(fast ? 120 : 800);
+  stopAt(reels[0], o.s[0]); S.stop();
+  await wait(fast ? 80 : 450);
+  stopAt(reels[2], o.s[2]); S.stop();
+  if (o.reach && !skipNow && !fast) {
+    // リーチ
+    await wait(250);
+    $("lcd").className = "lcd dark"; S.reach(); buzz(40);
+    callout($("reachtx"), "reachtx", o.s[0] === 6 ? '<span style="color:#ffd24d">七リーチ！</span>' : "リーチ！");
+    reels[1].classList.remove("spin"); reels[1].classList.add("slow");
+    await wait(1000);
+    // カットイン（大吉以上はよく出る。中吉もたまにガセで出る）
+    const cutK = t === 4 ? (rnd() < .5 ? "rainbow" : "gold") : t === 3 ? (rnd() < .75 ? (rnd() < .3 ? "gold" : "red") : "") : t === 2 && rnd() < .18 ? "red" : "";
+    if (cutK && !skipNow) {
+      const txt = { red: "激アツ！！", gold: "超激アツ", rainbow: "虹・確定" }[cutK];
+      callout($("cut"), "cut " + cutK, txt); S.cut(); flash(cutK === "rainbow" ? "rainbow" : cutK === "gold" ? "gold" : "red"); buzz([60, 30, 60]);
+      $("M").classList.add("fever"); if (cutK !== "red") $("M").classList.add("gold");
+      if (cutK === "rainbow") $("lcd").className = "lcd rb";
+      await wait(1300);
+    }
+    // PUSH ボタン
+    const pushK = t >= 3 ? rnd() < .7 : t === 2 && rnd() < .12;
+    if (pushK && !skipNow) { $("msg").textContent = "PUSH を押せ！"; await waitPush(t === 4 || cutK === "gold"); S.kyuin(); await wait(400); }
+    // 真ん中が粘る
+    if (!skipNow) {
+      reels[1].classList.remove("slow"); reels[1].classList.add("slower");
+      for (let i = 0; i < (t >= 3 ? 10 : 6) && !skipNow; i++) { S.tick(); await wait(140 + i * 25); }
+    }
+  } else if (!fast) await wait(350);
+  stopAt(reels[1], o.s[1]); S.stop();
+  if (o.reach && t >= 3) reels.forEach(r => r.classList.add("hit"));
+  await wait(fast ? 60 : 300);
+  showResult(t, fast);
+  busy = false; skipNow = false; $("skip").disabled = true;
+  // 演出の途中で「残りを一気に」を押されたら、この回を確定して残りへ
+  if (allNow && !autoRun) { commit(); paintHolds(); if (cur >= 6) { allNow = false; setTimeout(finish, 600); } else setTimeout(runAll, 500); }
+}
+function showResult(t, fast) {
+  const c = CATS[cur], d = day(), p = d.plan[cur], T = TIERS[t];
+  const R = $("res");
+  R.innerHTML = `<div class="rc">${c.n}</div><div class="rt">${T.n}</div><div class="rl">${T.l}</div>`;
+  R.className = "result t" + t; void R.offsetWidth; R.className = "result on t" + t;
+  if (!fast || t >= 3) {
+    S.win(t);
+    const r = $("lcd").getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    if (t === 4) { flash("rainbow"); burst(cx, cy, fast ? 80 : 170, ["#ff5d7a", "#ffbe4d", "#fff35c", "#62ff9a", "#4dd2ff", "#9a7bff", "#fff"], 1.4); buzz([60, 40, 60, 40, 140]); $("M").classList.add("fever", "gold"); }
+    else if (t === 3) { flash("gold"); burst(cx, cy, fast ? 50 : 100, ["#ffd24d", "#ffe9a3", "#ff9d2e", "#fff"], 1.15); buzz([40, 40, 80]); $("M").classList.add("fever", "gold"); }
+    else if (t === 2) burst(cx, cy, 28, ["#58ff9e", "#c8ffe0", "#fff"], .7);
+  }
+  const m = MSG[c.k][t][p.m];
+  $("msg").className = "msg"; $("msg").innerHTML = `${m[0]}<small>開運アクション：${m[1]}</small>`;
+  if (!allNow) {
+    $("after").hidden = false;
+    $("reroll").disabled = !d.omamori;
+    $("reroll").textContent = d.omamori ? "お守りで再抽選" : "お守りは使用済み";
+    $("ok").textContent = cur === 5 ? "結果を見る" : "次へ";
+  }
+}
+$("reroll").onclick = () => {
+  const d = day();
+  if (busy || !d.omamori) return;
+  d.omamori = 0; d.plan[cur] = newPull(); save();
+  S.btn(); paintHolds(cur); setupTurn();
+  $("msg").textContent = "お守りの力で保留が入れ替わった！ 台をタップ";
+  if (d.plan[cur].h >= 2) S.hold();
+};
+function commit() {
+  const d = day(); d.cards[cur] = d.plan[cur]; save(); cur++;
+}
+$("ok").onclick = () => {
+  if (busy) return; S.btn(); commit();
+  if (cur >= 6) finish(); else { paintHolds(cur); setupTurn(); }
+};
+async function runAll() {
+  autoRun = true; allNow = true;
+  $("after").hidden = true; $("all").disabled = true;
+  while (cur < 6) {
+    setupTurn(); $("all").disabled = true; paintHolds();
+    await spinOne(); commit(); paintHolds();
+    await new Promise(r => setTimeout(r, day().cards[cur - 1].t >= 3 ? 650 : 280));
+  }
+  allNow = false; autoRun = false;
+  setTimeout(finish, 300);
+}
+
+// ---- 結果 ----
+function finish() {
+  const d = day();
+  if (!d.score) {
+    const avg = d.cards.reduce((a, c) => a + TIERS[c.t].s, 0) / 6;
+    const bonus = d.cards.filter(c => c.t === 4).length * 3;
+    d.score = Math.max(1, Math.min(100, Math.round(avg + bonus + (rnd() * 6 - 3))));
+    const col = pick(COLORS);
+    d.lucky = { item: pick(ITEMS), color: col[0], hex: col[1], num: 1 + Math.floor(rnd() * 9), time: pick(TIMES), place: pick(PLACES) };
+  }
+  d.done = 1; save();
+  show("sResult");
+  $("today2").textContent = dateLabel() + "の運勢";
+  const R = RANKS.find(x => d.score >= x.min);
+  $("stamp").textContent = R.r + "ランク"; $("stamp").style.color = R.c; $("stamp").className = "stamp";
+  $("rtitle").textContent = R.t;
+  $("grid").innerHTML = d.cards.map((c, i) => `<div class="mc t${c.t}"><div class="c">${CATS[i].n}</div><b>${TIERS[c.t].n}</b><div class="s">${c.t === 4 ? "七七七" : c.t === 3 ? "そろい" : c.t === 2 ? "リーチ" : "—"}</div></div>`).join("");
+  const L = d.lucky;
+  $("lucky").innerHTML = `<div><small>ラッキーアイテム</small><b>${L.item}</b></div><div><small>ラッキーカラー</small><b><span class="sw" style="background:${L.hex}"></span>${L.color}</b></div><div><small>ラッキータイム</small><b>${L.time}</b></div><div><small>ラッキーナンバー・場所</small><b>${L.num}・${L.place}</b></div>`;
+  let hi = 0, lo = 0;
+  d.cards.forEach((c, i) => { if (c.t > d.cards[hi].t) hi = i; if (c.t < d.cards[lo].t) lo = i; });
+  const act = i => MSG[CATS[i].k][d.cards[i].t][d.cards[i].m][1];
+  $("adv").innerHTML = `今日の注目は<b>${CATS[hi].n}（${TIERS[d.cards[hi].t].n}）</b>。開運アクション「${act(hi)}」で、さらに運が上がります。` +
+    (d.cards[lo].t <= 1 && lo !== hi ? `<br>${CATS[lo].n}は${TIERS[d.cards[lo].t].n}。「${act(lo)}」を心がけると安心です。` : "");
+  shareLinks(d, R);
+  let sk = 1; { const x = new Date(); for (;;) { x.setDate(x.getDate() - 1); const v = D.days[ymd(x)]; if (v && v.done) sk++; else break; } }
+  $("streak").innerHTML = sk >= 2 ? `🔥 <b>${sk}</b>日連続！ 明日も回すと七七七が出やすくなります` : "毎日続けると、七七七（超大吉）が出やすくなります";
+  const days = []; for (let i = 6; i >= 0; i--) { const x = new Date(); x.setDate(x.getDate() - i); days.push(x); }
+  $("week").innerHTML = days.map(x => {
+    const v = D.days[ymd(x)], r = v && v.done && v.score ? RANKS.find(q => v.score >= q.min) : null;
+    return `<div><i class="${r ? "has" : ""}" style="${r ? "--tc:" + r.c : ""}">${r ? r.r : ""}</i>${x.getMonth() + 1}/${x.getDate()}</div>`;
+  }).join("");
+  // ドパ度のカウントアップ
+  const el = $("score"), target = d.score, t0 = performance.now(), dur = 1600; let v = -1;
+  (function f(now) {
+    const p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 3), nv = Math.round(target * e);
+    if (nv !== v) { v = nv; el.innerHTML = v + "<small>%</small>"; if (v % 3 === 0) S.tick(); }
+    if (p < 1) return requestAnimationFrame(f);
+    $("stamp").className = "stamp on"; tone(196, 0, .25, "square", .08); buzz(50);
+    const r = el.getBoundingClientRect();
+    if (d.score >= 80) { flash(d.score >= 92 ? "rainbow" : "gold"); burst(r.left + r.width / 2, r.top + r.height / 2, d.score >= 92 ? 180 : 110, ["#ffd24d", "#ff3fb4", "#58ff9e", "#33e6ff", "#fff", "#b99bff"], 1.3); S.win(d.score >= 92 ? 4 : 3); }
+    else S.win(d.score >= 65 ? 2 : 1);
+  })(t0);
+}
+function shareLinks(d, R) {
+  const line = d.cards.map((c, i) => CATS[i].n.replace("運", "") + (c.t === 4 ? "🌈" : c.t === 3 ? "🔥" : "") + TIERS[c.t].n).join(" ");
+  const text = `今日の開運リーチ\nドパ度 ${d.score}%【${R.r}ランク】\n${line}\nラッキーアイテム：${d.lucky.item}`;
+  const url = location.protocol.startsWith("http") && !/127\.0\.0\.1|localhost/.test(location.host) ? location.origin + location.pathname : "https://uranai.hibitool.com/";
+  $("xshare").href = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(text) + "&url=" + encodeURIComponent(url) + "&hashtags=" + encodeURIComponent("開運リーチ");
+  $("copy").onclick = async () => { try { await navigator.clipboard.writeText(text + "\n" + url); toast("コピーしました"); } catch (e) { toast("コピーできませんでした"); } };
+}
+function toast(t) { const el = $("toast"); el.textContent = t; el.className = "toast on"; setTimeout(() => el.className = "toast", 1600); }
+let shownKey = todayKey();
+setInterval(() => {
+  const n = new Date(), m = new Date(n); m.setHours(24, 0, 0, 0);
+  const s = Math.max(0, Math.floor((m - n) / 1000));
+  $("countdown").textContent = pad(Math.floor(s / 3600)) + ":" + pad(Math.floor(s / 60) % 60) + ":" + pad(s % 60);
+  if (todayKey() !== shownKey && !busy) { shownKey = todayKey(); titleScreen(); }
+}, 1000);
+addEventListener("resize", () => { const m = document.querySelector(".screen.on .machine"); if (m) lamps(m); });
+
+// ---- はじめ ----
+(() => { const lim = new Date(); lim.setDate(lim.getDate() - 60); const lk = ymd(lim); for (const k in D.days) { if (k < lk) delete D.days[k]; else if (!D.days[k].plan && !D.days[k].done) delete D.days[k]; } save(); })();
+setSnd();
+const td = D.days[todayKey()];
+if (td && td.done) finish(); else titleScreen();
+</script>
+</body>
+</html>
